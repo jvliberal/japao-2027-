@@ -295,7 +295,7 @@ const dayRows=D.rows.filter(r=>!r.dia.startsWith('Dias'));
 const days=[];
 for(const r of dayRows){let g=days.find(x=>x.data===r.data);if(!g){g={data:r.data,dia:r.dia,items:[]};days.push(g)}g.items.push(r)}
 const CATS=['Alimentação','Entradas','Compras','Transporte','Outros'];
-const HOT=D.rows.filter(r=>r.cat==='Hospedagem'),HOTJ=HOT.reduce((s,r)=>s+r.jpy,0),PLANH=(D.orc.find(x=>x.cat==='Hospedagem')||{}).planJ||0;
+const HOT=D.rows.filter(r=>r.cat==='Hospedagem'),HOTJ=HOT.reduce((s,r)=>s+r.jpy,0),PLANH=(D.orc.find(x=>x.cat==='Hospedagem')||{}).planJ||0,EVJ=HOT.filter(r=>/hotel do evento/i.test(r.atv)).reduce((s,r)=>s+r.jpy,0),SHJ=HOTJ-EVJ;
 const planOf=c=>{const m={'Alimentação':'Alimentação','Entradas':'Atividades/Ingressos','Transporte':'Transporte','Compras':'Outros'}[c];const o=D.orc.find(x=>x.cat===m);return o?o.planJ:0};
 
 /* ---------- estado ---------- */
@@ -344,11 +344,11 @@ function renderGastos(){
  <div class="card"><span>Planejado para o dia a dia</span><b class="num">${e(J(plan))}</b><span class="num">${e(B(plan*D.fx.jpybrl))} · comida, passeios, transporte e compras</span></div>`;
  $('cats').innerHTML='<h2>Por categoria</h2>'+CATS.map(c=>{const v=list.filter(x=>x.cat===c).reduce((s,x)=>s+x.jpy,0);const p=c==='Outros'?0:planOf(c);const over=p&&v>p;
   return `<div class="cat"><div class="top"><b>${e(c==='Compras'?'Compras e lembranças':c)}</b><span class="num">${e(J(v))}${p?` de ${e(J(p))}`:''}</span></div><div class="bar"><i class="${over?'over':''}" style="width:${p?Math.min(100,v/p*100).toFixed(1):(v?100:0)}%"></i></div></div>`}).join('');
- const ej=list.filter(x=>x.quem!=='Claryssa').reduce((s,x)=>s+x.jpy,0),pc=tot-ej,pj=HOTJ+ej,all=pj+pc,half=all/2,dif=pj-half;
+ const ej=list.filter(x=>x.quem!=='Claryssa').reduce((s,x)=>s+x.jpy,0),pc=tot-ej,all=SHJ+ej+pc,half=all/2,dif=half+EVJ-pc;
  const ln=(a,v,bold)=>`<div class="top" style="margin-bottom:8px"><b style="font-weight:${bold?700:500};font-size:14.5px">${a}</b><span class="num" style="text-align:right;white-space:nowrap;font-weight:${bold?700:500}">${e(J(v))}<br><small class="mut" style="font-weight:400">${e(B(v*D.fx.jpybrl))}</small></span></div>`;
- $('acerto').innerHTML=`<h2>Encontro de contas</h2><div class="cat" style="margin-top:10px">${ln('Hotéis, reservados por João',HOTJ)}${ln('João pagou no dia a dia',ej)}${ln('Claryssa pagou no dia a dia',pc)}${ln('Total a dividir',all,true)}${ln('Parte de cada um (50%)',half,true)}</div>
+ $('acerto').innerHTML=`<h2>Encontro de contas</h2><div class="cat" style="margin-top:10px">${ln('Hotéis divididos (4), reservados por João',SHJ)}${ln('João pagou no dia a dia',ej)}${ln('Claryssa pagou no dia a dia',pc)}${ln('Total a dividir',all,true)}${ln('Parte de cada um (50%)',half,true)}${EVJ?ln('Quarto do evento, só da Claryssa',EVJ):''}</div>
  <p style="margin:10px 0 0;font-weight:700;color:${Math.abs(dif)<1?'var(--ok)':'var(--ink)'}">${Math.abs(dif)<1?'Está tudo certo entre os dois.':`${dif>0?'Claryssa':'João'} acerta ${e(J(Math.abs(dif)))} (${e(B(Math.abs(dif)*D.fx.jpybrl))}) com ${dif>0?'João':'Claryssa'}.`}</p>
- <p class="mut" style="margin:6px 0 0;font-size:13.5px">Tudo é dividido meio a meio. Os hotéis já entram sozinhos: não lance hotel de novo em Gastos. As passagens aéreas são presente do João e ficam fora da conta.</p>`;
+ <p class="mut" style="margin:6px 0 0;font-size:13.5px">Tudo é dividido meio a meio, menos a diferença do quarto do evento, que é só da Claryssa. Os hotéis já entram sozinhos (o Fairfield, pago no balcão, inclusive): não lance hotel de novo em Gastos. As passagens aéreas são presente do João e ficam fora da conta.</p>`;
  renderPainel(list,tot,plan);
  $('elist').innerHTML=list.length?list.map(x=>`<div class="exp"><div class="x"><b>${e(String(x.desc||'Sem descrição').slice(0,120))}</b><span>${e(String(x.cat||''))} · ${e(String(x.data||''))} · ${x.quem==='Claryssa'?'Claryssa':'João'}</span></div>
   <div class="v num">${e(J(x.jpy))}<small>${x.cur&&x.cur!=='JPY'?e(x.cur+' '+nf(Number(x.val)||0,2)):e(B(x.jpy*D.fx.jpybrl))}</small></div>
