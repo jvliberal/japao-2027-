@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Japão 2027</title>
+<meta name="theme-color" content="#27397f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Japão 2027">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@700;900&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Plano: app de uma tela, cabeçalho índigo fixo, conteúdo rolável, abas embaixo. Acento vermelho só para o dia ativo e alertas. */
+:root{color-scheme:light;--bg:#f3f4f8;--card:#ffffff;--ink:#161a24;--mut:#5a6272;--line:#dde1ea;--ind:#27397f;--indsoft:#e6eaf7;--sun:#cf4329;--ok:#1d7a4c;--oksoft:#dff2e7;--warn:#8f5b00;--warnsoft:#fdf0d2;--fd:"Zen Kaku Gothic New","Figtree",system-ui,sans-serif;--fb:"Figtree",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#11131a;--card:#1a1d27;--ink:#eceef4;--mut:#9ba3b4;--line:#2c3140;--ind:#9fb0f2;--indsoft:#232a47;--sun:#ff7a5f;--ok:#7bd6a4;--oksoft:#18322a;--warn:#f0c264;--warnsoft:#392e17}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#11131a;--card:#1a1d27;--ink:#eceef4;--mut:#9ba3b4;--line:#2c3140;--ind:#9fb0f2;--indsoft:#232a47;--sun:#ff7a5f;--ok:#7bd6a4;--oksoft:#18322a;--warn:#f0c264;--warnsoft:#392e17}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 var(--fb);display:flex;flex-direction:column;overflow:hidden}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
+.hd{background:#27397f;color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px 10px;display:flex;align-items:center;gap:12px;flex:none}
+.hd h1{font:900 20px/1.1 var(--fd);margin:0}
+.hd small{display:block;opacity:.85;font-size:13px}
+.sync{margin-left:auto;font-size:12px;font-weight:600;border-radius:999px;padding:4px 10px;background:rgba(255,255,255,.16);white-space:nowrap}
+main{flex:1;overflow-y:auto;padding:14px 16px 24px}
+.view{display:none;max-width:720px;margin:0 auto}
+.view.on{display:block}
+.tabs{flex:none;display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom);background:var(--card);border-top:1px solid var(--line)}
+.tabs button{border:0;background:none;padding:12px 4px 14px;font-weight:600;font-size:14px;color:var(--mut);min-height:52px;cursor:pointer;border-top:3px solid transparent}
+.tabs button[aria-selected="true"]{color:var(--ind);border-top-color:var(--ind)}
+h2{font:700 18px/1.2 var(--fd);margin:0;text-wrap:balance}
+.mut{color:var(--mut)}
+.note{background:var(--warnsoft);color:var(--warn);border-radius:10px;padding:10px 12px;font-size:14px;margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.pill{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:1px 7px;white-space:nowrap}
+.p-ok{background:var(--oksoft);color:var(--ok)}.p-ind{background:var(--indsoft);color:var(--ind)}.p-warn{background:var(--warnsoft);color:var(--warn)}.p-n{background:var(--line);color:var(--ink)}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ind);border-radius:4px}
+.bar i.over{background:var(--sun)}
+.num{font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<header class="hd"><div><h1>Japão 2027</h1><small>22/01 a 07/02 · João e Claryssa</small></div><span class="sync" id="sync">Conectando</span></header>
+<main id="main">
+
+<style>
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;scroll-snap-type:x proximity}
+.days button{flex:none;scroll-snap-align:center;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:8px 10px;min-width:62px;text-align:center;cursor:pointer}
+.days button b{display:block;font:700 16px/1.1 var(--fd)}
+.days button span{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+.days button em{display:block;font-style:normal;font-size:11px;color:var(--mut);margin-top:2px}
+.days button[aria-pressed="true"]{background:var(--sun);border-color:var(--sun);color:#fff}
+.days button[aria-pressed="true"] span,.days button[aria-pressed="true"] em{color:#fff}
+.days button.full:not([aria-pressed="true"]){border-color:var(--ok)}
+.dayhead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:6px 0 8px}
+.dayhead .c{color:var(--mut);font-size:14px}
+.dayhead .p{margin-left:auto;font-weight:600;font-size:14px}
+.items{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.item{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;cursor:pointer}
+.item input{width:26px;height:26px;margin:2px 0 0;accent-color:var(--ok)}
+.item .h{font-size:13px;color:var(--mut)}
+.item .t{font-weight:600;line-height:1.3}
+.item .d{font-size:14px;color:var(--mut);margin-top:3px}
+.item .m{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px;font-size:13px}
+.item.done{background:transparent}
+.item.done .t{text-decoration:line-through;color:var(--mut)}
+.item.done .d{display:none}
+</style>
+<section class="view on" id="v-roteiro">
+ <div class="days" id="days" role="group" aria-label="Dias da viagem"></div>
+ <div class="dayhead"><h2 id="daytitle"></h2><span class="c" id="daycity"></span><span class="p num" id="dayprog"></span></div>
+ <div class="bar"><i id="daybar" style="width:0"></i></div>
+ <div class="items" id="items"></div>
+</section>
+
+<style>
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
+.sum .card b{display:block;font:700 24px/1.1 var(--fd)}
+.sum .card span{font-size:13px;color:var(--mut)}
+.cats{display:flex;flex-direction:column;gap:12px;margin-top:14px}
+.cat .top{display:flex;gap:8px;align-items:baseline;font-size:14px;margin-bottom:5px}
+.cat .top b{font-size:15px}.cat .top span{margin-left:auto}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.form label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:var(--mut)}
+.form .w{grid-column:1/-1}
+.form input,.form select{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px;min-height:44px;font-weight:500;color:var(--ink);width:100%}
+.btn{border:0;border-radius:12px;padding:12px 14px;font-weight:700;min-height:46px;cursor:pointer;background:var(--ind);color:#fff}
+:root[data-theme="dark"] .btn{color:#11131a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn{color:#11131a}}
+.btn.alt{background:var(--indsoft);color:var(--ind)}
+.btn[disabled]{opacity:.55;cursor:default}
+.photo{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}
+.photo input{position:absolute;width:1px;height:1px;opacity:0}
+#fmsg{font-size:14px;min-height:20px}
+.elist{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.exp{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.exp .x{flex:1}
+.exp .x b{display:block;line-height:1.25}
+.exp .x span{font-size:13px;color:var(--mut)}
+.exp .v{text-align:right;font-weight:700;white-space:nowrap}
+.exp .v small{display:block;font-weight:500;color:var(--mut)}
+.exp button{border:1px solid var(--line);background:none;border-radius:8px;min-width:40px;min-height:40px;cursor:pointer;color:var(--mut)}
+</style>
+<section class="view" id="v-gastos">
+ <div class="card">
+  <h2>Novo gasto</h2>
+  <div class="photo" style="display:none">
+   <label class="btn alt" for="f-foto" id="fotolabel">Fotografar nota</label>
+   <input type="file" id="f-foto" accept="image/*" capture="environment">
+   <span class="mut" style="font-size:13px">A foto é lida e o gasto é salvo na hora. Confira o valor na lista.</span>
+  </div>
+  <form class="form" id="form" autocomplete="off">
+   <label>Valor<input id="f-valor" inputmode="decimal" placeholder="0"></label>
+   <label>Moeda<select id="f-moeda"><option value="JPY">Iene (¥)</option><option value="BRL">Real (R$)</option><option value="USD">Dólar (US$)</option></select></label>
+   <label>Categoria<select id="f-cat"><option>Alimentação</option><option>Entradas</option><option>Compras</option><option>Transporte</option><option>Outros</option></select></label>
+   <label>Data<input id="f-data" type="date"></label>
+   <label class="w">Pago por<select id="f-quem"><option>João</option><option>Claryssa</option></select></label>
+   <label class="w">Descrição<input id="f-desc" placeholder="Ex.: ramen em Shinjuku" maxlength="120"></label>
+   <button class="btn w" id="f-salvar" type="submit">Salvar gasto</button>
+  </form>
+  <div id="fmsg" role="status"></div>
+ </div>
+ <h2 style="margin-top:18px">Gastos lançados</h2>
+ <div class="elist" id="elist"></div>
+</section>
+
+<style>
+.res{display:flex;flex-direction:column;gap:10px}
+.res .card .top{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.res .card .top b{font-size:16px;line-height:1.3;flex:1}
+.res .card .dt{font-size:14px;color:var(--mut);margin-top:2px}
+.res .card .v{margin-top:6px;font-weight:700}
+.res .card .n{font-size:13.5px;color:var(--mut);margin-top:6px;overflow-wrap:anywhere}
+</style>
+<style>
+.meta b{display:block;font:700 28px/1.1 var(--fd);margin-top:4px}
+.meta .row{display:flex;gap:8px;align-items:baseline;font-size:14px;margin:10px 0 5px}
+.meta .row span{margin-left:auto}
+.chart svg{display:block;width:100%;height:auto;margin-top:10px}
+.chart .lg{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin-top:6px}
+.chart .lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;background:var(--ind)}
+.chart .lg i.t{background:none;border-top:2px dashed var(--sun);height:0;width:14px;vertical-align:middle}
+</style>
+<section class="view" id="v-painel">
+ <div class="sum" id="sum"></div>
+ <div class="card meta" id="meta" style="margin-top:12px"></div>
+ <div class="card chart" id="chart" style="margin-top:12px"></div>
+ <div class="cats card" id="cats" style="margin-top:12px"></div>
+ <div class="card" id="acerto" style="margin-top:12px"></div>
+</section>
+
+<section class="view" id="v-reservas">
+ <p class="mut" style="margin:0 0 10px;font-size:14px">Voos e hospedagens, com valores e condições. Os números de reserva ficam fora do app.</p>
+ <div class="res" id="res"></div>
+</section>
+</main>
+<nav class="tabs" role="tablist">
+ <button role="tab" data-tab="roteiro" aria-selected="true">Roteiro</button>
+ <button role="tab" data-tab="gastos" aria-selected="false">Gastos</button>
+ <button role="tab" data-tab="painel" aria-selected="false">Painel</button>
+ <button role="tab" data-tab="reservas" aria-selected="false">Reservas</button>
+</nav>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+{
+const D={"rows": [{"id": "r2", "dia": "Dia 01", "data": "22/01/2027", "hora": "20:35", "cat": "Passagens Aéreas", "cid": "Recife / Trânsito", "atv": "Voo de Ida Azul + Emirates (REC → GRU → DXB → NRT)", "desc": "Saída de Recife às 20h35 pela Azul (REC→GRU) e conexões Emirates em São Paulo e Dubai rumo a Tóquio.", "st": "Pago / Comprado", "jpy": 299620.0, "usd": 1841.38, "brl": 10462.5, "nota": "Azul + Emirates | Claryssa: R$ 10.462,50 (cartão); titular pago pela empresa"}, {"id": "r3", "dia": "Dia 03", "data": "24/01/2027", "hora": "17:20", "cat": "Transporte", "cid": "Tóquio (Narita → Shibuya)", "atv": "Chegada em Narita (T2) + Narita Express (N'EX) até Shibuya", "desc": "Desembarque às 17h20 no Terminal 2, imigração, cartão Suica e N'EX direto até a estação de Shibuya (2 pessoas). O hotel fica colado à estação.", "st": "Planejado", "jpy": 6400.0, "usd": 39.33, "brl": 223.48, "nota": "~¥3.200/pessoa (conferir tarifa e horário do N'EX no dia)"}, {"id": "r4", "dia": "Dia 03", "data": "24/01/2027", "hora": "19:30", "cat": "Hospedagem", "cid": "Tóquio (Shibuya)", "atv": "Check-in Shibuya Stream Hotel, hotel do evento (5 noites: 24/01 a 29/01)", "desc": "Hotel pago pela empresa para o titular; Claryssa no mesmo quarto. Diferença do quarto duplo: ¥4.600/noite x 5 noites = ¥23.000 sem taxas (planilha do evento, 29/12).", "st": "Confirmado", "jpy": 26300.0, "usd": 161.63, "brl": 918.38, "nota": "¥23.000 sem taxas (planilha do evento) + 10% imposto de consumo (¥2.300) + taxa de hospedagem de Tóquio ¥200/noite x 5 (¥1.000) = ¥26.300 ESTIMADO | Se o hotel cobrar taxa de serviço (10 a 15%) à parte, sobe para ~¥27.800 a ¥29.000: conferir com a organização do evento"}, {"id": "r5", "dia": "Dia 03", "data": "24/01/2027", "hora": "20:30", "cat": "Alimentação", "cid": "Tóquio (Shibuya)", "atv": "[Casal] Jantar leve perto do hotel (ramen)", "desc": "Primeiro jantar no Japão no entorno do Shibuya Stream, para descansar do fuso.", "st": "Recomendado", "jpy": 3500.0, "usd": 21.51, "brl": 122.22, "nota": "Estimativa 2 pessoas"}, {"id": "r6", "dia": "Dia 04", "data": "25/01/2027", "hora": "08:30 - 09:45", "cat": "Atividades/Ingressos", "cid": "Tóquio (Harajuku)", "atv": "[Casal] IMPERDÍVEL: Santuário Meiji Jingu", "desc": "1 estação de Shibuya (JR Yamanote até Harajuku). Santuário e bosque logo cedo, antes dos grupos. Entrada gratuita.", "st": "Recomendado", "jpy": 0.0, "usd": 0.0, "brl": 0.0, "nota": "Gratuito"}, {"id": "r7", "dia": "Dia 04", "data": "25/01/2027", "hora": "09:45 - 11:00", "cat": "Atividades/Ingressos", "cid": "Tóquio (Harajuku / Omotesando)", "atv": "[Casal] IMPERDÍVEL: Takeshita Street e Omotesando", "desc": "A pé desde o Meiji Jingu. Parte das lojas só abre entre 10h e 11h.", "st": "Recomendado", "jpy": 0.0, "usd": 0.0, "brl": 0.0, "nota": "Gratuito"}, {"id": "r8", "dia": "Dia 04", "data": "25/01/2027", "hora": "11:00 - 11:45", "cat": "Compras Específicas", "cid": "Tóquio (Harajuku)", "atv": "[Casal] Fender Flagship Tokyo", "desc": "Loja oficial da Fender (Custom Shop e café), 1-8-10 Jingumae, na mesma quadra do escritório da Liferay (1-10-9 Jingumae). Abre às 11h.", "st": "Planejado", "jpy": 0.0, "usd": 0.0, "brl": 0.0, "nota": "Compras à parte"}, {"id": "r9", "dia": "Dia 04", "data": "25/01/2027", "hora": "11:45 - 12:30", "cat": "Outros", "cid": "Tóquio (Harajuku)", "atv": "[Casal] Compra de roupas de frio (Uniqlo / GU em Harajuku)", "desc": "Jaqueta (Pufftech ou Ultra Light Down), segunda pele Heattech, luvas, gorro e cachecol. Claryssa pode continuar as compras sozinha à tarde.", "st": "Planejado", "jpy": 32000.0, "usd": 196.66, "brl": 1117.42, "nota": "ESTIMATIVA 2 pessoas | Conferir horário de abertura da loja"}, {"id": "r10", "dia": "Dia 04", "data": "25/01/2027", "hora": "12:30 - 13:30", "cat": "Alimentação", "cid": "Tóquio (Harajuku)", "atv": "[Casal] Almoço em Harajuku / Omotesando", "desc": "Almoço perto do escritório; o titular entra no evento às 14h.", "st": "Recomendado", "jpy": 4000.0, "usd": 24.58, "brl": 139.68, "nota": "Estimativa 2 pessoas"}, {"id": "r11", "dia": "Dia 04", "data": "25/01/2027", "hora": "14:00 - 21:30", "cat": "Outros", "cid": "Tóquio (local a confirmar)", "atv": "Evento: Employee Life Cycle (14h) e Welcome Happy Hour no escritório (20h)", "desc": "Titular entra à tarde (anotação do Matt na agenda). O jantar das 17h é só dos COE leads. LOCAL DAS SESSÕES A CONFIRMAR: a agenda diz apenas \"Room C\" e \"Auditorium + Room C\"; só o happy hour está marcado como \"@ office\" (Liferay, Onden Flat, 1-10-9 Jingumae, Harajuku). Se as sessões forem em outro lugar, rever o almoço das 12h30.", "st": "Confirmado", "jpy": 0.0, "usd": 0.0, "brl": 0.0, "nota": "Compromisso fixo (titular)"}, {"id": "r12", "dia": "Dia 04", "data": "25/01/2027", "hora": "14:30 - 18:30", "cat": "Atividades/Ingressos", "cid": "Tóquio (Roppongi / Azabudai)", "atv": "[Claryssa] Roppongi Hills (mirante Tokyo City View) e Azabudai Hills", "desc": "Secundário, só Claryssa: mirante no pôr do sol (~17h) e galerias. O Museu Nezu fecha às segundas, por isso fica para terça.", "st": "Recomendado", "jpy": 4500.0, "usd": 27.66, "brl": 157.14, "nota": "Valor p/ 1 pessoa (estimativa) | Conferir se o mirante está aberto"}, {"id": "r13", "dia": "Dia 04", "data": "25/01/2027", "hora": "19:00 - 20:30", "cat": "Alimentação", "cid": "Tóquio (Shibuya)", "atv": "[Claryssa] Jantar em Shibuya, perto do hotel", "desc": "Restaurantes do Shibuya Stream / Hikarie. Titular no happy hour do evento.", "st": "Recomendado", "jpy": 2500.0, "usd": 15.36, "brl": 87.3, "nota": "Estimativa 1 pessoa"}, {"id": "r14", "dia": "Dia 05", "data": "26/01/2027", "hora": "08:00 - 21:30", "cat": "Outros", "cid": "Tóquio", "atv": "Evento, dia 1: sessões (8h a ~15h) e cruzeiro Yakatabune (18h a 21h)", "desc": "Programação do evento. Noite ocupada pelo cruzeiro tradicional.", "st": "Confirmado", "jpy": 0.0, "usd": 0.0, "brl": 0.0, "nota": "Compromisso fixo (titular)"}, {"id": "r15", "dia": "Dia 05", "data": "26/01/2027", "hora": "10:00 - 17:00", "cat": "Atividades/Ingressos", "cid": "Tóquio (Aoyama / Shimokitazawa)", "atv": "[Claryssa] Museu Nezu (jardim), cafés de Aoyama e Shimokitazawa", "desc": "Secundário, só Claryssa: jardim do Museu Nezu pela manhã, cafés em Aoyama e brechós de Shimokitazawa à tarde.", "st": "Recomendado", "jpy": 5500.0, "usd": 33.8, "brl": 192.06, "nota": "Valor p/ 1 pessoa (estimativa)"}, {"id": "r16", "dia": "Dia 05", "data": "26/01/2027", "hora": "19:00 - 20:30", "cat": "Alimentação", "cid": "Tóquio (Shibuya)", "atv": "[Claryssa] Jantar: depachika de Shibuya (Tokyu Foodshow / Hikarie)", "desc": "Degustação nas praças de alimentação das lojas de departamento, ao lado do hotel.", "st": "Recomendado", "jpy": 3000.0, "usd": 18.44, "brl": 104.76, "nota": "Estimativa 1 pessoa"}, {"id": "r17", "dia": "Dia 06", "data": "27/01/2027", "hora": "08:00 - 21:30", "cat": "Outros", "cid": "Tóquio", "atv": "Evento, dia 2: sessões, oficina de wagashi (15h a 17h30) e jantar no Sakura-tei (19h)", "desc": "Programação do evento. Noite ocupada pelo jantar de okonomiyaki em Harajuku.", "st": "Confirmado", "jpy": 0.0, "usd": 0.0, "brl": 0.0, "nota": "Compromisso fixo (titular)"}, {"id": "r18", "dia": "Dia 06", "data": "27/01/2027", "hora": "10:00 - 17:00", "cat": "Atividades/Ingressos", "cid": "Tóquio (Daikanyama / Nakameguro / Odaiba)", "atv": "[Claryssa] Daikanyama T-Site, Nakameguro e Odaiba (opcional)", "desc": "Secundário, só Claryssa: livraria Tsutaya T-Site e canal de Nakameguro pela manhã (a pé/1 estação de Shibuya); baía de Odaiba à tarde, se quiser.", "st": "Recomendado", "jpy": 4000.0, "usd": 24.58, "brl": 139.68, "nota": "Valor p/ 1 pessoa (estimativa)"}, {"id": "r19", "dia": "Dia 06", "data": "27/01/2027", "hora": "19:00 - 20:30", "cat": "Alimentação", "cid": "Tóquio (Ebisu / Shibuya)", "atv": "[Claryssa] Jantar em Ebisu ou Shibuya", "desc": "Titular no jantar do evento.", "st": "Recomendado", "jpy": 3000.0, "usd": 18.44, "brl": 104.76, "nota": "Estimativa 1 pessoa"}, {"id": "r20", "dia": "Dia 07", "data": "28/01/2027", "hora": "09:00 - 18:00", "cat": "Outros", "cid": "Tóquio", "atv": "Evento, dia 3: sessões e Final Wrap-Up (17h)", "desc": "Último dia. Jantares depois das 18h são opcionais.", "st": "Confirmado", "jpy": 0.0, "usd": 0.0, "brl": 0.0, "nota": "Compromisso fixo (titular)"}, {"id": "r21", "dia": "Dia 07", "data": "28/01/2027", "hora": "09:30 - 13:00", "cat": "Atividades/Ingressos", "cid": "Tóquio (Ueno / Yanaka)", "atv": "[Claryssa] Parque Ueno e bairro de Yanaka", "desc": "Secundário, só Claryssa: parque e templos de Ueno e ruas antigas de Yanaka pela manhã (ao ar livre).", "st": "Recomendado", "jpy": 4000.0, "usd": 24.58, "brl": 139.68, "nota": "Valor p/ 1 pessoa (estimativa)"}, {"id": "r22", "dia": "Dia 07", "data": "28/01/2027", "hora": "14:30 - 16:00", "cat": "Compras Específicas", "cid": "Tóquio (Shibuya)", "atv": "[Claryssa] Compra iPhone 18 Pro 256GB, tax-free com reembolso na saída", "desc": "Claryssa compra sozinha em Shibuya (Apple Shibuya ou Bic Camera, perto do hotel), com o passaporte DELA. Desde 01/11/2026 paga-se o preço cheio (¥219.800) e o imposto é reembolsado na alfândega de Narita na saída: aparelho na bagagem de mão dela + passaporte. iPhone japonês é só eSIM.", "st": "Planejado", "jpy": 199818.0, "usd": 1228.03, "brl": 6977.49, "nota": "Custo líquido após reembolso (~¥199.818) | Desembolso na loja ¥219.800 (seção Wishlist)"}, {"id": "r23", "dia": "Dia 07", "data": "28/01/2027", "hora": "18:45 - 20:15", "cat": "Atividades/Ingressos", "cid": "Tóquio (Shibuya)", "atv": "[Casal] IMPERDÍVEL: Shibuya Crossing e Shibuya Sky (noite)", "desc": "Cruzamento de Shibuya, Hachiko e mirante Shibuya Sky à noite, a 5 min a pé do hotel. Reservar horário online com antecedência (esgota).", "st": "Recomendado", "jpy": 6800.0, "usd": 41.79, "brl": 237.45, "nota": "¥3.400/pessoa online a partir das 15h (conferido em 29/12); no balcão ¥3.700"}, {"id": "r24", "dia": "Dia 07", "data": "28/01/2027", "hora": "20:30 - 22:00", "cat": "Alimentação", "cid": "Tóquio (Shibuya)", "atv": "[Casal] Jantar em Shibuya OU jantar opcional do evento (com Claryssa)", "desc": "A decidir no dia. Opção A: os dois jantam sozinhos em Shibuya depois do mirante. Opção B: os dois vão juntos ao jantar opcional com o pessoal da empresa. Nos dois casos o Shibuya Sky das 18h45 se mantém.", "st": "A Definir", "jpy": 9000.0, "usd": 55.31, "brl": 314.27, "nota": "Estimativa 2 pessoas (opção A) | Na opção B o custo depende do que o evento cobrir"}, {"id": "r25", "dia": "Dia 08", "data": "29/01/2027", "hora": "07:30", "cat": "Outros", "cid": "Tóquio (Shibuya)", "atv": "Despacho das malas grandes para Osaka (takkyubin) + mochila para o Fuji", "desc": "As malas grandes vão do Shibuya Stream direto para o Fairfield Osaka Namba e NÃO passam pelo Fuji. Levar na MOCHILA tudo para 1 noite em Kawaguchiko: roupa de frio, troca de roupa, itens de banho, remédios, carregadores e documentos. Combinar o envio na recepção na quinta à noite (a entrega costuma levar 1 dia; as malas precisam chegar a Osaka até sábado 30/01 à tarde).", "st": "Recomendado", "jpy": 5000.0, "usd": 30.73, "brl": 174.6, "nota": "ESTIMATIVA ~¥2.500/mala x 2 (valor e prazo não conferidos: confirmar na recepção)"}, {"id": "r26", "dia": "Dia 08", "data": "29/01/2027", "hora": "08:30 - 11:05", "cat": "Transporte", "cid": "Tóquio (Shibuya) → Kawaguchiko", "atv": "Ônibus expresso Shibuya Mark City → Estação Kawaguchiko", "desc": "Saída 08h30, chegada prevista 11h05 (2 pessoas). Mark City fica a ~7 min a pé do hotel. Reservar em highwaybus.com. Plano B: ônibus de Busta Shinjuku, a cada 10 a 30 min, ~1h45.", "st": "Recomendado", "jpy": 4600.0, "usd": 28.27, "brl": 160.63, "nota": "¥2.300/pessoa (¥2.100 online) | Grade mudou em 01/07/2026: confirmar o horário ao reservar"}, {"id": "r27", "dia": "Dia 08", "data": "29/01/2027", "hora": "11:30 - 12:30", "cat": "Alimentação", "cid": "Kawaguchiko", "atv": "Almoço em Kawaguchiko", "desc": "Almoço perto da estação ou do lago (prato típico da região: hoto).", "st": "Recomendado", "jpy": 4000.0, "usd": 24.58, "brl": 139.68, "nota": "Estimativa 2 pessoas"}, {"id": "r28", "dia": "Dia 08", "data": "29/01/2027", "hora": "12:30 - 15:00", "cat": "Atividades/Ingressos", "cid": "Kawaguchiko (Monte Fuji)", "atv": "Pagode Chureito e Lago Kawaguchi", "desc": "Primeira janela para ver o Fuji: pagode Chureito e margem do lago (ou teleférico panorâmico). No inverno não se sobe a montanha.", "st": "Recomendado", "jpy": 2000.0, "usd": 12.29, "brl": 69.84, "nota": "Estimativa 2 pessoas"}, {"id": "r29", "dia": "Dia 08", "data": "29/01/2027", "hora": "15:00", "cat": "Hospedagem", "cid": "Kawaguchiko", "atv": "Check-in Mizno Hotel (1 noite: 29/01 a 30/01)", "desc": "Hotel no alto de um morro, com vista do Fuji e do lago e banho termal. Quarto com varanda (confirmado pelo titular em 21/12). A ~10 min de carro do terminal (confirmar transporte do hotel).", "st": "Pago / Comprado", "jpy": 39500.0, "usd": 242.76, "brl": 1379.31, "nota": "Reservado no Booking em 21/12/2026 | R$ 1.386 (valor do Booking) | Iene APROXIMADO pela taxa do Booking: conferir o valor em ienes e o prazo de cancelamento na confirmação"}, {"id": "r30", "dia": "Dia 08", "data": "29/01/2027", "hora": "18:30 - 20:00", "cat": "Alimentação", "cid": "Kawaguchiko", "atv": "Jantar em Kawaguchiko", "desc": "Jantar no hotel ou na região (confirmar se o hotel serve jantar e se precisa reservar).", "st": "Recomendado", "jpy": 8000.0, "usd": 49.17, "brl": 279.35, "nota": "Estimativa 2 pessoas (não conferida)"}, {"id": "r31", "dia": "Dia 09", "data": "30/01/2027", "hora": "06:30 - 10:00", "cat": "Atividades/Ingressos", "cid": "Kawaguchiko (Monte Fuji)", "atv": "Amanhecer com o Fuji, banho termal e café", "desc": "Segunda janela para ver o Fuji, a de melhor visibilidade. Check-out depois do café.", "st": "Recomendado", "jpy": 0.0, "usd": 0.0, "brl": 0.0, "nota": "Confirmar se o café da manhã está incluído na reserva"}, {"id": "r32", "dia": "Dia 09", "data": "30/01/2027", "hora": "10:55 - 12:35", "cat": "Transporte", "cid": "Kawaguchiko → Mishima", "atv": "Ônibus Mishima-Kawaguchiko Liner (Kawaguchiko → Mishima)", "desc": "Ônibus expresso até a estação de Mishima (~1h30 a 1h40, 2 pessoas). Reserva de assento obrigatória.", "st": "Recomendado", "jpy": 5400.0, "usd": 33.19, "brl": 188.56, "nota": "¥2.700/pessoa (japan-guide, tabela de 01/12/2026) | Horário a confirmar"}, {"id": "r33", "dia": "Dia 09", "data": "30/01/2027", "hora": "12:40 - 13:40", "cat": "Alimentação", "cid": "Mishima", "atv": "Almoço na estação de Mishima", "desc": "Almoço rápido ou marmita de trem (ekiben) antes do embarque.", "st": "Recomendado", "jpy": 3000.0, "usd": 18.44, "brl": 104.76, "nota": "Estimativa 2 pessoas"}, {"id": "r34", "dia": "Dia 09", "data": "30/01/2027", "hora": "13:46 - 16:30", "cat": "Transporte", "cid": "Mishima → Osaka", "atv": "Shinkansen Hikari 713 (Mishima 13h46 → Shin-Osaka 15h57) + metrô até Namba", "desc": "Trem-bala direto (2h11) e linha Midosuji de Shin-Osaka até Namba (2 pessoas). Os Hikari diretos saem de 2 em 2 horas (11h46, 13h46, 15h46): reservar assento.", "st": "Recomendado", "jpy": 23000.0, "usd": 141.35, "brl": 803.14, "nota": "ESTIMATIVA ~¥11.500/pessoa (tarifa e horário não conferidos)"}, {"id": "r35", "dia": "Dia 09", "data": "30/01/2027", "hora": "16:30", "cat": "Hospedagem", "cid": "Osaka (Namba)", "atv": "Check-in Fairfield by Marriott Osaka Namba (2 noites: 30/01 a 01/02)", "desc": "King Room, não fumante, sem café da manhã. Check-in das 15h às 00h e check-out até 12h. A ~1 km do letreiro do Glico e ~550 m da estação Namba (linha Midosuji).", "st": "Pago / Comprado", "jpy": 38730.0, "usd": 238.02, "brl": 1352.42, "nota": "Booking | Pagamento no hotel | R$ 1.359 com taxas (Booking, 21/12) | Iene APROXIMADO: conferir na confirmação"}, {"id": "r36", "dia": "Dia 09", "data": "30/01/2027", "hora": "18:30 - 21:30", "cat": "Alimentação", "cid": "Osaka", "atv": "Tour Gastronômico em Dotonbori", "desc": "Noite de sábado: takoyaki, okonomiyaki, gyoza e letreiros luminosos de Dotonbori (~15 min a pé do hotel).", "st": "Recomendado", "jpy": 6500.0, "usd": 39.95, "brl": 226.98, "nota": "Estimativa 2 pessoas"}, {"id": "r37", "dia": "Dia 10", "data": "31/01/2027", "hora": "09:30 - 12:00", "cat": "Atividades/Ingressos", "cid": "Osaka", "atv": "Castelo de Osaka & Parque", "desc": "Visita ao museu e mirante do Castelo de Osaka (~25 min de metrô desde Namba).", "st": "Recomendado", "jpy": 1200.0, "usd": 7.37, "brl": 41.9, "nota": "¥600/pessoa"}, {"id": "r38", "dia": "Dia 10", "data": "31/01/2027", "hora": "12:30 - 14:00", "cat": "Alimentação", "cid": "Osaka", "atv": "Almoço e Degustação no Mercado Kuromon", "desc": "Ostras, wagyu, frutas e frutos do mar frescos na \"cozinha de Osaka\".", "st": "Recomendado", "jpy": 7500.0, "usd": 46.09, "brl": 261.89, "nota": "Estimativa 2 pessoas"}, {"id": "r39", "dia": "Dia 10", "data": "31/01/2027", "hora": "14:30 - 17:30", "cat": "Alimentação", "cid": "Osaka", "atv": "Den Den Town e Shinsekai (kushikatsu)", "desc": "Lojas de mangás, games e eletrônicos em Den Den Town e espetinhos empanados aos pés da torre Tsutenkaku.", "st": "Recomendado", "jpy": 5000.0, "usd": 30.73, "brl": 174.6, "nota": "Estimativa 2 pessoas | Compras à parte"}, {"id": "r40", "dia": "Dia 10", "data": "31/01/2027", "hora": "19:30 - 21:00", "cat": "Alimentação", "cid": "Osaka", "atv": "Jantar de Yakiniku ou Sushi em Namba", "desc": "Último jantar em Osaka.", "st": "Recomendado", "jpy": 8000.0, "usd": 49.17, "brl": 279.35, "nota": "Estimativa 2 pessoas"}, {"id": "r41", "dia": "Dia 11", "data": "01/02/2027", "hora": "08:30 - 09:45", "cat": "Transporte", "cid": "Osaka → Quioto", "atv": "Trem Osaka → Quioto (Hankyu até Kawaramachi)", "desc": "Sair 1 hora mais cedo para ganhar a manhã em Quioto. Metrô Midosuji Namba → Umeda + Hankyu Kyoto Line até Kyoto-Kawaramachi (2 pessoas). Check-out do Fairfield até 12h.", "st": "Recomendado", "jpy": 1300.0, "usd": 7.99, "brl": 45.4, "nota": "ESTIMATIVA ~¥650/pessoa (tarifa não conferida)"}, {"id": "r42", "dia": "Dia 11", "data": "01/02/2027", "hora": "09:45 (malas) / check-in 15:00", "cat": "Hospedagem", "cid": "Quioto (Kiyamachi)", "atv": "Check-in Hotel Traveltine Kyoto Kiyamachi (2 noites: 01/02 a 03/02)", "desc": "Quarto Superior com cama de casal (18 m², banheira, isolamento acústico). Recepção 24h: deixar as malas ao chegar e fazer o check-in a partir das 15h (até 23h). Check-out até 11h. A ~300 m da estação Kiyomizu-Gojo (linha Keihan) e ~10 min a pé de Kawaramachi.", "st": "Pago / Comprado", "jpy": 19644.0, "usd": 120.73, "brl": 685.95, "nota": "Booking | Reservado em 28/12/2026 | R$ 686 (valor final no app do Booking) | Cancelamento grátis até 16/01/2027 | Iene APROXIMADO pelo câmbio da planilha em 28/12"}, {"id": "r43", "dia": "Dia 11", "data": "01/02/2027", "hora": "10:30 - 15:15", "cat": "Atividades/Ingressos", "cid": "Quioto", "atv": "Arashiyama (bambuzal e Tenryu-ji) de manhã e Pavilhão Dourado (Kinkaku-ji) às 14h", "desc": "Bosque de bambu e jardim zen do Tenryu-ji no fim da manhã, almoço em Arashiyama e Kinkaku-ji por volta das 14h (fecha às 17h). Segunda-feira, com menos gente.", "st": "Recomendado", "jpy": 2600.0, "usd": 15.98, "brl": 90.79, "nota": "Ingressos Tenryu-ji e Kinkaku-ji, 2 pessoas (estimativa)"}, {"id": "r44", "dia": "Dia 11", "data": "01/02/2027", "hora": "12:30 e 16:00 - 17:30", "cat": "Alimentação", "cid": "Quioto", "atv": "Almoço em Arashiyama e fim de tarde no Mercado Nishiki", "desc": "Almoço simples em Arashiyama; na volta, degustação no Nishiki (as barracas fecham entre 17h e 18h) e check-in no hotel.", "st": "Recomendado", "jpy": 6000.0, "usd": 36.87, "brl": 209.52, "nota": "Estimativa 2 pessoas"}, {"id": "r45", "dia": "Dia 11", "data": "01/02/2027", "hora": "19:30 - 21:00", "cat": "Alimentação", "cid": "Quioto", "atv": "Jantar em Pontocho Alley", "desc": "Restaurante tradicional às margens do rio Kamogawa.", "st": "Recomendado", "jpy": 8500.0, "usd": 52.24, "brl": 296.81, "nota": "Estimativa 2 pessoas"}, {"id": "r46", "dia": "Dia 12", "data": "02/02/2027", "hora": "07:30 - 12:30", "cat": "Atividades/Ingressos", "cid": "Quioto", "atv": "Fushimi Inari (cedo) e Kiyomizu-dera / Higashiyama", "desc": "Portões torii logo cedo, depois o Kiyomizu-dera e as ruas de Higashiyama, que terminam ao lado do santuário Yasaka.", "st": "Recomendado", "jpy": 1000.0, "usd": 6.15, "brl": 34.92, "nota": "Fushimi Inari gratuito | Kiyomizu-dera ¥500/pessoa"}, {"id": "r47", "dia": "Dia 12", "data": "02/02/2027", "hora": "12:30 - 15:30", "cat": "Alimentação", "cid": "Quioto (Gion)", "atv": "Almoço em Gion e Setsubun no santuário Yasaka", "desc": "Dança das maikos e arremesso de feijões. Em 2026 as maikos se apresentaram no dia 02/02 às 13h e às 15h.", "st": "Recomendado", "jpy": 4500.0, "usd": 27.66, "brl": 157.14, "nota": "Setsubun gratuito | Horários de 2026: confirmar a programação de 2027 | Almoço: estimativa 2 pessoas"}, {"id": "r48", "dia": "Dia 12", "data": "02/02/2027", "hora": "16:30 - 20:00", "cat": "Alimentação", "cid": "Quioto (Yoshida)", "atv": "Setsubun no santuário Yoshida: barracas e expulsão dos demônios", "desc": "Cerca de 800 barracas de comida (02 a 04/02) e ritual de expulsão dos demônios às 18h. Chegar cedo, porque lota. Jantar nas barracas.", "st": "Recomendado", "jpy": 5000.0, "usd": 30.73, "brl": 174.6, "nota": "Ritual marcado para 02/02 às 18h (agenda 2027) | Comida: estimativa 2 pessoas | A fogueira é só em 03/02 às 23h"}, {"id": "r49", "dia": "Dia 13", "data": "03/02/2027", "hora": "08:00 - 10:15", "cat": "Transporte", "cid": "Quioto → Tóquio", "atv": "Shinkansen Nozomi (Quioto ~8h00 → Tóquio ~10h15)", "desc": "Sair cedo para pegar o Setsubun no Senso-ji (2 pessoas, ~2h15). Nozomi sai a cada ~10 min: reservar assento na véspera. Check-out do Traveltine até 11h.", "st": "Recomendado", "jpy": 28340.0, "usd": 174.17, "brl": 989.61, "nota": "¥14.170/pessoa"}, {"id": "r50", "dia": "Dia 13", "data": "03/02/2027", "hora": "10:45 (malas) / check-in 14:00", "cat": "Hospedagem", "cid": "Tóquio (Ginza)", "atv": "Check-in remm plus Ginza (2 noites: 03/02 a 05/02)", "desc": "Double Room, não fumante (18 m², cama de casal grande). Deixar as malas ao chegar; check-in das 14h às 00h e check-out até 12h. Ginza 8-chome, lado de Tsukiji / Shimbashi.", "st": "Pago / Comprado", "jpy": 52196.0, "usd": 320.78, "brl": 1822.65, "nota": "Booking | Reservado e pago em 28/12/2026 | R$ 1.822,74 (US$ 322,68) | Cancelamento grátis até 31/01/2027 às 23h59 (horário do Japão) | Iene APROXIMADO pelo câmbio da planilha em 28/12"}, {"id": "r51", "dia": "Dia 13", "data": "03/02/2027", "hora": "11:30 - 15:30", "cat": "Alimentação", "cid": "Tóquio (Asakusa)", "atv": "[Casal] IMPERDÍVEL: Senso-ji (Setsubun), Nakamise e almoço em Asakusa", "desc": "Linha Ginza direta de Shimbashi a Asakusa (~20 min). Kaminarimon, rua Nakamise e festival Setsubun. Em 2026: procissão ~11:30 e ~13:30 com arremesso de feijões; mamemaki de celebridades ~16:00. Skytree opcional (20 min a pé), só se sobrar tempo.", "st": "Recomendado", "jpy": 6000.0, "usd": 36.87, "brl": 209.52, "nota": "Estimativa 2 pessoas | Horários do Setsubun 2027 a confirmar"}, {"id": "r52", "dia": "Dia 13", "data": "03/02/2027", "hora": "17:30 - 19:30", "cat": "Atividades/Ingressos", "cid": "Tóquio (Toyosu)", "atv": "[Casal] IMPERDÍVEL: teamLab Planets", "desc": "Museu de arte digital imersiva (ambiente fechado), a ~20 min de Ginza. Aberto 08:00–22:00; fechado em 04/02 (qui). Reservar horário online.", "st": "Recomendado", "jpy": 7600.0, "usd": 46.71, "brl": 265.39, "nota": "Preço dinâmico, 2 pessoas (estimativa)"}, {"id": "r53", "dia": "Dia 13", "data": "03/02/2027", "hora": "19:45 - 21:15", "cat": "Alimentação", "cid": "Tóquio (Tsukishima)", "atv": "[Casal] Jantar de monjayaki em Tsukishima", "desc": "Rua do monjayaki, entre Toyosu e Ginza.", "st": "Recomendado", "jpy": 7000.0, "usd": 43.02, "brl": 244.43, "nota": "Estimativa 2 pessoas"}, {"id": "r54", "dia": "Dia 14", "data": "04/02/2027", "hora": "08:00 - 10:00", "cat": "Atividades/Ingressos", "cid": "Tóquio (Tsukiji)", "atv": "[Casal] IMPERDÍVEL: Mercado Externo de Tsukiji (café da manhã / petiscos)", "desc": "A ~10 min a pé do remm plus Ginza. Mercado logo cedo, quando está mais movimentado e fresco.", "st": "Recomendado", "jpy": 6000.0, "usd": 36.87, "brl": 209.52, "nota": "Estimativa 2 pessoas"}, {"id": "r55", "dia": "Dia 14", "data": "04/02/2027", "hora": "10:30 - 17:00", "cat": "Atividades/Ingressos", "cid": "Tóquio (Ginza / Akihabara)", "atv": "[Casal] Ginza de manhã (Wishlist, flagships) e Akihabara à tarde", "desc": "Lojas de Ginza a pé desde o hotel; almoço em Ginza; à tarde, linha Hibiya direta até Akihabara (eletrônicos, games).", "st": "Recomendado", "jpy": 19000.0, "usd": 116.77, "brl": 663.47, "nota": "¥15.000 lembranças/arcades em Akihabara (mantido do roteiro anterior) + ¥4.000 almoço em Ginza (estimativa 2 pessoas) | Compras da Wishlist à parte"}, {"id": "r56", "dia": "Dia 14", "data": "04/02/2027", "hora": "18:30 - 21:30", "cat": "Alimentação", "cid": "Tóquio (Shinjuku)", "atv": "[Casal] IMPERDÍVEL: Shinjuku à noite (Omoide Yokocho e Kabukicho)", "desc": "Jantar de yakitori na viela Omoide Yokocho e passeio pelas luzes de Kabukicho. Linha Marunouchi direta de Ginza (~16 min).", "st": "Recomendado", "jpy": 7000.0, "usd": 43.02, "brl": 244.43, "nota": "Estimativa 2 pessoas"}, {"id": "r57", "dia": "Dia 15", "data": "05/02/2027", "hora": "09:00 - 16:30", "cat": "Outros", "cid": "Tóquio (Ginza)", "atv": "Check-out até 12h (malas no hotel) e últimas compras em Ginza", "desc": "Compras finais de snacks, cosméticos e lembranças (Don Quijote, lojas de Ginza) sem sair do bairro antes do aeroporto.", "st": "Recomendado", "jpy": 15000.0, "usd": 92.19, "brl": 523.79, "nota": "Estimativa"}, {"id": "r58", "dia": "Dia 15", "data": "05/02/2027", "hora": "17:30 - 22:20", "cat": "Transporte", "cid": "Tóquio (Ueno) → Narita → Recife", "atv": "Skyliner (Ueno → Narita T2) + Voo de Volta Emirates + Azul", "desc": "Buscar malas no hotel, Skyliner (~45 min) e estar no Terminal 2 até ~19h20. Reembolso do tax-free do iPhone (no passaporte de Claryssa) na alfândega. Embarque 22h20 (NRT → DXB → GRU → REC).", "st": "Pago / Comprado", "jpy": 5160.0, "usd": 31.71, "brl": 180.18, "nota": "Skyliner ¥2.580/pessoa (sobe p/ ¥2.780 só em 13/03/2027) | Emirates + Azul"}, {"id": "r59", "dia": "Dias 03-15", "data": "24/01/2027", "hora": "Dia inteiro", "cat": "Transporte", "cid": "Tóquio / Osaka / Quioto", "atv": "Transporte Urbano (Metrô, Trens Locais e Ônibus - Suica)", "desc": "Estimativa de recargas do cartão IC (Suica) para deslocamentos diários (2 pessoas).", "st": "Planejado", "jpy": 26000.0, "usd": 159.79, "brl": 907.9, "nota": "~¥1.000/pessoa/dia x 13 dias"}], "orc": [{"cat": "Hospedagem", "st": "Pago / Comprado", "planJ": 220000.0, "estJ": 176370.0, "estU": 1083.79, "estB": 6148.74, "obs": "Hotel do evento (5 noites) pago pela empresa p/ titular; diferença do quarto duplo p/ Claryssa: ¥23.000 + taxas (~¥26.300, estimado). Reservados: Mizno Hotel, Fairfield Osaka Namba, Traveltine Kyoto Kiyamachi e remm plus Ginza."}, {"cat": "Transporte", "st": "Planejado", "planJ": 110000.0, "estJ": 100200.0, "estU": 615.73, "estB": 3493.24, "obs": "Shinkansen, ônibus do Fuji, trens locais, Narita Express, Skyliner e cartão Suica (voos listados em Passagens Aéreas)."}, {"cat": "Alimentação", "st": "Planejado", "planJ": 110000.0, "estJ": 111000.0, "estU": 682.09, "estB": 3869.76, "obs": "Refeições diárias, mercados (Nishiki/Kuromon/Tsukiji) e jantares para 2 pessoas."}, {"cat": "Atividades/Ingressos", "st": "Planejado", "planJ": 60000.0, "estJ": 64200.0, "estU": 394.51, "estB": 2238.19, "obs": "Templos, Shibuya Sky, teamLab Planets (preço dinâmico), Setsubun e opções de Claryssa durante o evento."}, {"cat": "Outros", "st": "Planejado", "planJ": 30000.0, "estJ": 52000.0, "estU": 319.54, "estB": 1812.86, "obs": "Roupas de frio em 25/01 (ESTIMATIVA), envio de malas, lembranças, Don Quijote e imprevistos."}], "tot": {"planJ": 530000.0, "estJ": 503770.0, "estU": 3095.66, "estB": 17562.79}, "cons": {"estJ": 703588.0, "estU": 4323.54, "estB": 24528.99}, "iphone": {"bruto": 219800.0, "liq": 199818.0, "liqU": 1227.88, "liqB": 6966.2}, "fx": {"usdjpy": 162.734, "jpybrl": 0.03486271, "usdbrl": 5.6734}, "aereo": {"jpy": 300106.0, "brl": 10462.5}};
+const $=id=>document.getElementById(id);
+const e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nf=(v,d)=>new Intl.NumberFormat('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d}).format(v);
+const J=v=>'¥'+nf(Math.round(v),0),B=v=>'R$ '+nf(v,2);
+const wd=['dom','seg','ter','qua','qui','sex','sáb'];
+const pd=s=>{const [d,m,y]=s.split('/').map(Number);return new Date(y,m-1,d)};
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+
+/* ---------- dados fixos do roteiro ---------- */
+const dayRows=D.rows.filter(r=>!r.dia.startsWith('Dias'));
+const days=[];
+for(const r of dayRows){let g=days.find(x=>x.data===r.data);if(!g){g={data:r.data,dia:r.dia,items:[]};days.push(g)}g.items.push(r)}
+const CATS=['Alimentação','Entradas','Compras','Transporte','Outros'];
+const planOf=c=>{const m={'Alimentação':'Alimentação','Entradas':'Atividades/Ingressos','Transporte':'Transporte','Compras':'Outros'}[c];const o=D.orc.find(x=>x.cat===m);return o?o.planJ:0};
+
+/* ---------- estado ---------- */
+const S={tab:'roteiro',day:null,checks:{},exp:{},mode:'wait',ro:false};
+function readOnly(){setSync('Falha ao salvar')}
+const LS={get(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+function pickDay(){const t=iso(new Date());const f=days.find(g=>iso(pd(g.data))===t)||days.find(g=>iso(pd(g.data))>t)||days[0];return f.data}
+
+/* ---------- roteiro ---------- */
+function kind(r){return /^\[Casal\]/.test(r.atv)?['p-ind','Casal']:/^\[Claryssa\]/.test(r.atv)?['p-warn','Claryssa']:/Evento|Encerramento/.test(r.atv)&&r.st==='Confirmado'?['p-n','Evento']:null}
+function renderDays(){
+ $('days').innerHTML=days.map(g=>{const dn=g.items.filter(r=>S.checks[r.id]?.done).length;const d=pd(g.data);
+  return `<button type="button" data-day="${e(g.data)}" aria-pressed="${g.data===S.day}" class="${dn===g.items.length?'full':''}"><span>${wd[d.getDay()]}</span><b>${e(g.data.slice(0,5))}</b><em>${dn}/${g.items.length}</em></button>`}).join('');
+}
+function renderItems(){
+ const g=days.find(x=>x.data===S.day)||days[0];const d=pd(g.data);
+ const dn=g.items.filter(r=>S.checks[r.id]?.done).length;
+ $('daytitle').textContent=`${g.dia} · ${wd[d.getDay()]}, ${g.data.slice(0,5)}`;
+ $('daycity').textContent=[...new Set(g.items.map(r=>r.cid.replace(/\s*\(.*\)/,'')))].slice(0,3).join(' · ');
+ $('dayprog').textContent=`${dn} de ${g.items.length} feitos`;
+ $('daybar').style.width=(g.items.length?dn/g.items.length*100:0)+'%';
+ $('items').innerHTML=g.items.map(r=>{const k=kind(r);const done=!!S.checks[r.id]?.done;const nm=r.atv.replace(/^\[(Casal|Claryssa)\]\s*/,'');
+  const paid=/^Pago|^Confirmado/.test(r.st);
+  return `<label class="item${done?' done':''}"><input type="checkbox" data-id="${e(r.id)}"${done?' checked':''}${S.ro?' disabled':''} aria-label="Marcar como feito: ${e(nm)}">
+  <div><div class="h num">${e(r.hora)} · ${e(r.cid)}</div><div class="t">${e(nm)}</div><div class="d">${e(r.desc)}</div>
+  <div class="m">${k?`<span class="pill ${k[0]}">${k[1]}</span>`:''}${paid?`<span class="pill p-ok">${e(r.st)}</span>`:''}${r.jpy?`<span class="num">${e(J(r.jpy))} · ${e(B(r.brl))}</span>`:''}</div></div></label>`}).join('');
+}
+function renderRoteiro(){renderDays();renderItems()}
+$('days').addEventListener('click',ev=>{const b=ev.target.closest('button[data-day]');if(!b)return;S.day=b.dataset.day;renderRoteiro();$('main').scrollTo({top:0})});
+const wq={};
+$('items').addEventListener('change',ev=>{const c=ev.target.closest('input[data-id]');if(!c)return;const id=c.dataset.id;
+ const want=c.checked,prev=S.checks[id];
+ if(want)S.checks[id]={done:true,at:new Date().toISOString()};else delete S.checks[id];
+ renderRoteiro();
+ wq[id]=(wq[id]||Promise.resolve()).then(()=>saveDoc('checks',id,want?{done:true,at:new Date().toISOString()}:null)).catch(()=>{if(prev)S.checks[id]=prev;else delete S.checks[id];readOnly();renderRoteiro()});
+});
+
+/* ---------- gastos ---------- */
+function toJpy(v,cur){return cur==='JPY'?v:cur==='BRL'?v/D.fx.jpybrl:v*D.fx.usdjpy}
+function renderGastos(){
+ const list=Object.values(S.exp).filter(x=>x&&typeof x.jpy==='number').sort((a,b)=>String(b.ts||'').localeCompare(String(a.ts||'')));
+ const tot=list.reduce((s,x)=>s+x.jpy,0);
+ const plan=CATS.slice(0,4).reduce((s,c)=>s+planOf(c),0);
+ $('sum').innerHTML=`<div class="card"><span>Gasto até agora</span><b class="num">${e(J(tot))}</b><span class="num">${e(B(tot*D.fx.jpybrl))}</span></div>
+ <div class="card"><span>Planejado para gastar na viagem</span><b class="num">${e(J(plan))}</b><span class="num">${e(B(plan*D.fx.jpybrl))} · sem hotéis e voos</span></div>
+ <div class="card"><span>Notas lançadas</span><b class="num">${list.length}</b><span>${list.length?'última: '+e(String(list[0].desc||'').slice(0,40)):'nenhuma ainda'}</span></div>`;
+ $('cats').innerHTML='<h2>Por categoria</h2>'+CATS.map(c=>{const v=list.filter(x=>x.cat===c).reduce((s,x)=>s+x.jpy,0);const p=c==='Outros'?0:planOf(c);const over=p&&v>p;
+  return `<div class="cat"><div class="top"><b>${e(c==='Compras'?'Compras e lembranças':c)}</b><span class="num">${e(J(v))}${p?` de ${e(J(p))}`:''}</span></div><div class="bar"><i class="${over?'over':''}" style="width:${p?Math.min(100,v/p*100).toFixed(1):(v?100:0)}%"></i></div></div>`}).join('');
+ const pj=list.filter(x=>x.quem!=='Claryssa').reduce((s,x)=>s+x.jpy,0),pc=tot-pj,half=tot/2,dif=pj-half;
+ $('acerto').innerHTML=`<h2>Encontro de contas</h2><div class="cat" style="margin-top:10px"><div class="top"><b>João pagou</b><span class="num">${e(J(pj))} · ${e(B(pj*D.fx.jpybrl))}</span></div><div class="top"><b>Claryssa pagou</b><span class="num">${e(J(pc))} · ${e(B(pc*D.fx.jpybrl))}</span></div></div>
+ <p class="mut" style="margin:8px 0 0;font-size:14px">${tot?(Math.abs(dif)<1?'Dividindo meio a meio, está tudo certo.':`Dividindo meio a meio, ${dif>0?'Claryssa':'João'} acerta ${e(J(Math.abs(dif)))} (${e(B(Math.abs(dif)*D.fx.jpybrl))}) com ${dif>0?'João':'Claryssa'}.`):'Os valores aparecem aqui conforme os gastos são lançados.'} Hotéis e voos não entram nesta conta.</p>`;
+ renderPainel(list,tot,plan);
+ $('elist').innerHTML=list.length?list.map(x=>`<div class="exp"><div class="x"><b>${e(String(x.desc||'Sem descrição').slice(0,120))}</b><span>${e(String(x.cat||''))} · ${e(String(x.data||''))} · ${x.quem==='Claryssa'?'Claryssa':'João'}</span></div>
+  <div class="v num">${e(J(x.jpy))}<small>${x.cur&&x.cur!=='JPY'?e(x.cur+' '+nf(Number(x.val)||0,2)):e(B(x.jpy*D.fx.jpybrl))}</small></div>
+  ${S.ro?'':`<button type="button" data-del="${e(String(x.id||''))}" aria-label="Apagar gasto">✕</button>`}</div>`).join(''):'<p class="mut" style="margin:0">Nenhum gasto lançado ainda. Preencha os campos acima.</p>';
+}
+const T0=new Date(2027,0,24),T1=new Date(2027,1,5),DAYMS=86400000;
+const tripDays=[];for(let d=new Date(T0);d<=T1;d=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1))tripDays.push(iso(d));
+function renderPainel(list,tot,plan){
+ const today=iso(new Date()),n=tripDays.length,base=plan/n;
+ const left=today<tripDays[0]?n:today>tripDays[n-1]?0:n-tripDays.indexOf(today);
+ const rest=plan-tot,meta=left?Math.max(0,rest)/left:0;
+ const hoje=list.filter(x=>x.data===today).reduce((s,x)=>s+x.jpy,0);
+ const st=today<tripDays[0]?'A viagem ainda não começou: esta é a meta média por dia.':left?`Restam ${left} ${left===1?'dia':'dias'} de viagem.`:'Viagem encerrada.';
+ $('meta').innerHTML=`<h2>Meta diária</h2><b class="num">${e(J(meta))}</b><span class="mut num">${e(B(meta*D.fx.jpybrl))} por dia · ${e(st)}</span>
+ <div class="row"><b>Hoje</b><span class="num">${e(J(hoje))} de ${e(J(meta))}</span></div><div class="bar"><i class="${meta&&hoje>meta?'over':''}" style="width:${meta?Math.min(100,hoje/meta*100).toFixed(1):(hoje?100:0)}%"></i></div>
+ <div class="row"><b>${rest>=0?'Saldo do planejado':'Acima do planejado'}</b><span class="num">${e(J(Math.abs(rest)))} · ${e(B(Math.abs(rest)*D.fx.jpybrl))}</span></div><div class="bar"><i class="${rest<0?'over':''}" style="width:${plan?Math.min(100,tot/plan*100).toFixed(1):0}%"></i></div>`;
+ const by=tripDays.map(d=>list.filter(x=>x.data===d).reduce((s,x)=>s+x.jpy,0));
+ const fora=list.filter(x=>!tripDays.includes(x.data)).reduce((s,x)=>s+x.jpy,0);
+ const mx=Math.max(base,...by,1)*1.12,W=n*24,H=110,y=v=>H-v/mx*H;
+ $('chart').innerHTML=`<h2>Gasto por dia</h2><svg viewBox="0 0 ${W} ${H+16}" role="img" aria-label="Gasto por dia da viagem, em ienes, comparado à meta média de ${e(J(base))}">
+ ${by.map((v,i)=>`<rect x="${i*24+4}" y="${y(v).toFixed(1)}" width="16" height="${(H-y(v)).toFixed(1)}" rx="3" fill="${v>base?'var(--sun)':'var(--ind)'}"><title>${e(tripDays[i].slice(8)+'/'+tripDays[i].slice(5,7)+': '+J(v))}</title></rect><text x="${i*24+12}" y="${H+12}" text-anchor="middle" font-size="8" fill="${tripDays[i]===today?'var(--sun)':'var(--mut)'}" font-weight="${tripDays[i]===today?700:400}">${e(tripDays[i].slice(8))}</text>`).join('')}
+ <line x1="0" x2="${W}" y1="${y(base).toFixed(1)}" y2="${y(base).toFixed(1)}" stroke="var(--sun)" stroke-width="1" stroke-dasharray="4 3"/></svg>
+ <div class="lg"><span><i></i>gasto do dia (vermelho quando passa da média)</span><span><i class="t"></i>média planejada: ${e(J(base))}</span></div>${fora?`<p class="mut num" style="margin:8px 0 0;font-size:13px">Fora das datas da viagem (24/01 a 05/02): ${e(J(fora))}.</p>`:''}`;
+}
+$('elist').addEventListener('click',ev=>{const b=ev.target.closest('button[data-del]');if(!b||!b.dataset.del)return;const id=b.dataset.del;const old=S.exp[id];delete S.exp[id];renderGastos();saveDoc('expenses',id,null).catch(()=>{if(old)S.exp[id]=old;readOnly();renderGastos()})});
+const msg=(t,warn)=>{const m=$('fmsg');m.textContent=t;m.style.color=warn?'var(--sun)':'var(--mut)'};
+async function addExpense(){
+ const val=parseFloat(String($('f-valor').value).replace(/\./g,'').replace(',','.'));
+ if(!(val>0)){msg('Informe um valor maior que zero.',true);$('f-valor').focus();return false}
+ const cur=$('f-moeda').value,id='e'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+ const x={id,val,cur,jpy:Math.round(toJpy(val,cur)),cat:$('f-cat').value,quem:$('f-quem').value==='Claryssa'?'Claryssa':'João',desc:$('f-desc').value.trim().slice(0,120),data:$('f-data').value||iso(new Date()),ts:new Date().toISOString()};
+ S.exp[id]=x;renderGastos();
+ try{await saveDoc('expenses',id,x);$('f-valor').value='';$('f-desc').value='';snap();msg('Gasto salvo: '+J(x.jpy)+(x.desc?' ('+x.desc+')':'')+'. Se o valor estiver errado, apague na lista e lance de novo.');return true}
+ catch(err){delete S.exp[id];readOnly();renderGastos();msg('Não foi possível salvar. Confira a conexão e o código da viagem.',true);return false}
+}
+$('form').addEventListener('submit',ev=>{ev.preventDefault();addExpense()});
+async function shrink(file){const bmp=await createImageBitmap(file);const k=Math.min(1,1600/Math.max(bmp.width,bmp.height));const c=document.createElement('canvas');c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);return new Promise(r=>c.toBlob(b=>r(b||file),'image/jpeg',.82))}
+$('f-foto').addEventListener('change',async ev=>{const file=ev.target.files&&ev.target.files[0];ev.target.value='';if(!file)return;
+ msg('Lendo a nota...');
+ try{
+  const sample=await window.claude?.use?.('sample');
+  if(!sample){msg('A leitura automática não está disponível aqui. Preencha os campos à mão.',true);return}
+  const lim=await sample.limits().catch(()=>({}));
+  if(lim&&lim.images===false){msg('A leitura de fotos não está disponível aqui. Preencha os campos à mão.',true);return}
+  const img=await shrink(file);
+  const r=await sample.json('Você lê a foto de uma nota fiscal ou recibo de uma viagem ao Japão. Responda SOMENTE um objeto JSON com as chaves: "total" (número, valor total pago, sem símbolo), "moeda" ("JPY", "BRL" ou "USD"; em recibos japoneses use "JPY"), "categoria" (uma de: "Alimentação", "Entradas", "Compras", "Transporte", "Outros"; Entradas são ingressos de atrações), "descricao" (até 60 caracteres em português, com o nome do lugar se estiver legível) e "data" (AAAA-MM-DD ou null). Se não for possível ler o total, use total 0.',{images:[img]});
+  const t=Number(r&&r.total);
+  if(!(t>0)){msg('Não consegui ler o total nessa foto. Preencha os campos à mão.',true);return}
+  $('f-valor').value=String(t).replace('.',',');
+  if(['JPY','BRL','USD'].includes(r.moeda))$('f-moeda').value=r.moeda;
+  if(CATS.includes(r.categoria))$('f-cat').value=r.categoria;
+  if(typeof r.descricao==='string')$('f-desc').value=r.descricao.slice(0,120);
+  if(typeof r.data==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(r.data))$('f-data').value=r.data;
+  snap();await addExpense();
+ }catch(err){msg(err&&err.code==='rate_limited'?'Muitas leituras seguidas. Tente de novo em instantes ou preencha à mão.':'Não consegui ler a nota. Preencha os campos à mão.',true)}
+});
+
+/* ---------- reservas ---------- */
+function renderReservas(){
+ const rs=D.rows.filter(r=>r.cat==='Hospedagem'||r.cat==='Passagens Aéreas'||/Voo de Volta/.test(r.atv));
+ $('res').innerHTML=rs.map(r=>{const paid=/^Pago/.test(r.st);const fly=r.cat!=='Hospedagem';
+  const val=fly?(r.cat==='Passagens Aéreas'?B(D.aereo.brl)+' (ida e volta, 2 pessoas)':''):(r.jpy?B(r.brl)+' · '+J(r.jpy):'');
+  return `<div class="card"><div class="top"><b>${e(r.atv.replace(/^Check-in /,''))}</b><span class="pill ${paid?'p-ok':'p-n'}">${e(r.st)}</span></div>
+  <div class="dt num">${e(r.data)} · ${e(r.hora)} · ${e(r.cid)}</div>${val?`<div class="v num">${e(val)}</div>`:''}<div class="n">${e(r.nota)}</div></div>`}).join('');
+}
+
+/* ---------- abas e estado entre versões ---------- */
+function setTab(t){S.tab=t;document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+t));document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));$('main').scrollTo({top:0});snap()}
+document.querySelector('.tabs').addEventListener('click',ev=>{const b=ev.target.closest('button[data-tab]');if(b)setTab(b.dataset.tab)});
+const draft=()=>({v:$('f-valor').value,m:$('f-moeda').value,c:$('f-cat').value,d:$('f-data').value,x:$('f-desc').value,q:$('f-quem').value});
+function snap(){try{sessionStorage.setItem('jp27-ui',JSON.stringify({tab:S.tab,day:S.day,draft:draft()}))}catch{}}
+$('form').addEventListener('input',snap);
+
+/* ---------- dados compartilhados ---------- */
+const setSync=(t)=>{$('sync').textContent=t};
+const CFG={apiKey:"AIzaSyD1LibskUEEkWzZDVMHCGgmMS44o9Xaze4",authDomain:"japao2027-7b7f0.firebaseapp.com",projectId:"japao2027-7b7f0",storageBucket:"japao2027-7b7f0.firebasestorage.app",messagingSenderId:"278956607961",appId:"1:278956607961:web:bba6859a4e8aef9f00f1c8"};
+const codeIn=t=>{const m=String(t||'').match(/(?:k=)?([A-Za-z0-9_-]{16,64})\s*$/);return m?m[1]:null};
+const CODE=(()=>{let c=/[#&]k=/.test(location.hash)?codeIn(location.hash):null;if(c){try{localStorage.setItem('jp27-code',c)}catch{}try{history.replaceState(null,'',location.pathname)}catch{}}else{try{c=localStorage.getItem('jp27-code')}catch{}}return c})();
+const soft=p=>{p.catch(()=>{});return Promise.race([p,new Promise(r=>setTimeout(r,2500))])};
+const dbReady=(async()=>{if(!CODE||!window.firebase)return null;
+ try{firebase.initializeApp(CFG);const fs=firebase.firestore();try{await fs.enablePersistence({synchronizeTabs:true})}catch{}
+  await firebase.auth().signInAnonymously();const base=fs.collection('trips').doc(CODE);
+  const wrap=r=>({set:d=>soft(r.set(d)),delete:()=>soft(r.delete())});
+  return {doc:p=>{const i=p.indexOf('/');return wrap(base.collection(p.slice(0,i)).doc(p.slice(i+1)))},collection:c=>base.collection(c)}}
+ catch(err){console.error(err);return null}})();
+async function saveDoc(col,id,data){
+ const db=await dbReady;
+ if(!db){const k='jp27-'+col;const o=LS.get(k)||{};if(data)o[id]=data;else delete o[id];LS.set(k,o);return}
+ const ref=db.doc(col+'/'+id);
+ if(data)await ref.set(data);else await ref.delete();
+}
+function listen(db,col,key,render){
+ let timer=setTimeout(()=>setSync('Sem resposta ainda'),10000);
+ db.collection(col).onSnapshot(s=>{
+  const o={};for(const d of s.docs){const x=d.data();if(x)o[d.id]=Object.assign({},x,{id:d.id})}
+  S[key]=o;render();
+  clearTimeout(timer);setSync(s.metadata&&s.metadata.fromCache?'Sem internet':'Sincronizado')
+ },err=>{clearTimeout(timer);setSync(err&&err.code==='permission-denied'?'Sem permissão':'Dados fora do ar')});
+}
+function start(h){
+ h=h||{};
+ S.day=days.some(g=>g.data===h.day)?h.day:pickDay();
+ const dr=h.draft||{};
+ if(dr.v)$('f-valor').value=dr.v;if(dr.m)$('f-moeda').value=dr.m;if(dr.c)$('f-cat').value=dr.c;if(dr.x)$('f-desc').value=dr.x;if(dr.q)$('f-quem').value=dr.q;
+ $('f-data').value=dr.d||iso(new Date());
+ renderRoteiro();renderGastos();renderReservas();
+ if(['roteiro','gastos','painel','reservas'].includes(h.tab))setTab(h.tab);
+ const act=document.querySelector('.days button[aria-pressed="true"]');try{act&&act.scrollIntoView({inline:'center',block:'nearest'})}catch{}
+ dbReady.then(db=>{
+  if(!db){S.mode='local';S.checks=LS.get('jp27-checks')||{};S.exp=LS.get('jp27-expenses')||{};setSync('Só neste aparelho');renderRoteiro();renderGastos();
+   const n=document.createElement('form');n.className='note';n.innerHTML=CODE?'Não foi possível conectar ao banco de dados agora. O que você marcar fica salvo só neste aparelho até a conexão voltar.':'<b>Falta o código da viagem.</b> Cole abaixo o código (ou o link completo) que você recebeu. Sem ele, o que você marcar fica só neste aparelho.<div style="display:flex;gap:8px;margin-top:8px"><input id="codein" aria-label="Código da viagem" autocomplete="off" autocapitalize="off" spellcheck="false" style="flex:1;border:1px solid var(--line);border-radius:10px;padding:10px;min-height:44px;background:var(--card);color:var(--ink)"><button class="btn" type="submit">Entrar</button></div><div id="codemsg" role="status" style="margin-top:6px"></div>';
+   n.addEventListener('submit',ev=>{ev.preventDefault();const c=codeIn(($('codein')||{}).value);if(!c){$('codemsg').textContent='Código inválido: ele tem pelo menos 16 letras e números.';return}try{localStorage.setItem('jp27-code',c)}catch{}location.reload()});
+   $('main').prepend(n);return}
+  S.mode='db';listen(db,'checks','checks',renderRoteiro);listen(db,'expenses','exp',renderGastos);
+ });
+}
+start((()=>{try{return JSON.parse(sessionStorage.getItem('jp27-ui')||'{}')}catch{return {}}})());
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
