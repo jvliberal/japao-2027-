@@ -23,7 +23,7 @@
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 var(--fb);display:flex;flex-direction:column;overflow:hidden}
 button,input,select{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
+:focus-visible{outline:2px solid var(--ind);outline-offset:2px}
 .hd{position:relative;overflow:hidden;background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line);padding:calc(12px + env(safe-area-inset-top)) 16px 10px;display:flex;align-items:center;gap:12px;flex:none}
 .hd h1{font:900 20px/1.1 var(--fd);margin:0}
 .hd small{display:block;color:var(--mut);font-size:13px}
@@ -33,14 +33,15 @@ button,input,select{font:inherit;color:inherit}
 main{flex:1;overflow-y:auto;padding:14px 16px 24px}
 .view{display:none;max-width:720px;margin:0 auto}
 .view.on{display:block}
-.tabs{flex:none;display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom);background:var(--card);border-top:1px solid var(--line)}
-.tabs button{border:0;background:none;padding:12px 4px 14px;font-weight:600;font-size:14px;color:var(--mut);min-height:52px;cursor:pointer;border-top:2px solid transparent}
+.tabs{flex:none;display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom);background:var(--card);border-top:1px solid var(--line)}
+.tabs button{border:0;background:none;padding:12px 2px 14px;font-weight:600;font-size:13px;color:var(--mut);min-height:52px;cursor:pointer;border-top:2px solid transparent}
 .tabs button[aria-selected="true"]{color:var(--ind);border-top-color:var(--ind)}
 h2{font:700 18px/1.2 var(--fd);margin:0;text-wrap:balance}
 .mut{color:var(--mut)}
 .note{background:var(--warnsoft);color:var(--warn);border-radius:10px;padding:10px 12px;font-size:14px;margin-bottom:12px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 1px 2px rgba(31,29,26,.04)}
 .p-red{background:var(--sunsoft);color:#b42318}
+.p-or{background:#fff0df;color:#b4530a}
 .pill{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:1px 7px;white-space:nowrap}
 .p-ok{background:var(--oksoft);color:var(--ok)}.p-ind{background:var(--indsoft);color:var(--ind)}.p-warn{background:var(--warnsoft);color:var(--warn)}.p-n{background:var(--line);color:var(--ink)}
 .bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden}
@@ -124,6 +125,7 @@ h2{font:700 18px/1.2 var(--fd);margin:0;text-wrap:balance}
    <label>Data<input id="f-data" type="date"></label>
    <label class="w">Pago por<select id="f-quem"><option>João</option><option>Claryssa</option></select></label>
    <label class="w">Descrição<input id="f-desc" placeholder="Ex.: ramen em Shinjuku" maxlength="120"></label>
+   <label class="w">Foto do recibo (opcional)<input id="f-rec" type="file" accept="image/*" style="padding:8px"></label>
    <button class="btn w" id="f-salvar" type="submit">Salvar gasto</button>
   </form>
   <div id="fmsg" role="status"></div>
@@ -141,6 +143,10 @@ h2{font:700 18px/1.2 var(--fd);margin:0;text-wrap:balance}
 .res .card .n{font-size:13.5px;color:var(--mut);margin-top:6px;overflow-wrap:anywhere}
 </style>
 <style>
+.cover{position:relative;border-radius:18px;overflow:hidden;margin-bottom:12px;border:1px solid var(--line)}
+.cover img{display:block;width:100%;height:170px;object-fit:cover}
+.cover span{position:absolute;left:0;right:0;bottom:0;padding:22px 14px 10px;color:#fff;font:700 16px/1.2 var(--fd);background:linear-gradient(transparent,rgba(20,24,38,.6))}
+.cover i{position:absolute;left:0;top:0;bottom:0;width:5px;background:#f08a24}
 .rings{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .ring{text-align:center;padding:14px 10px}
 .ring h2{font-size:15px;color:var(--mut);font-family:var(--fb);font-weight:600}
@@ -162,6 +168,7 @@ h2{font:700 18px/1.2 var(--fd);margin:0;text-wrap:balance}
 .chart .lg i.t{background:none;border-top:2px dashed var(--sun);height:0;width:14px;vertical-align:middle}
 </style>
 <section class="view on" id="v-painel">
+ <div class="cover" id="cover" hidden></div>
  <div class="rings" id="meta"></div>
  <div class="card" id="pend" style="margin-top:12px" hidden></div>
  <div class="sum" id="sum" style="margin-top:12px"></div>
@@ -169,6 +176,44 @@ h2{font:700 18px/1.2 var(--fd);margin:0;text-wrap:balance}
  <div class="cats card" id="cats" style="margin-top:12px"></div>
  <div class="card" id="acerto" style="margin-top:12px"></div>
 </section>
+
+<style>
+.pfilter{display:flex;gap:8px;overflow-x:auto;margin:14px 0 10px}
+.pfilter button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;font-weight:600;font-size:14px;color:var(--mut);cursor:pointer;min-height:38px}
+.pfilter button[aria-pressed="true"]{background:var(--ind);border-color:var(--ind);color:#fff}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pgrid button{position:relative;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:0;overflow:hidden;cursor:pointer;aspect-ratio:1}
+.pgrid img{display:block;width:100%;height:100%;object-fit:cover}
+.pgrid em{position:absolute;left:0;right:0;bottom:0;font-style:normal;font-size:11px;font-weight:600;color:#fff;padding:12px 6px 4px;background:linear-gradient(transparent,rgba(20,24,38,.7));white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}
+.pgrid b{position:absolute;left:6px;top:6px;width:9px;height:9px;border-radius:50%;background:#f08a24;border:2px solid #fff}
+.viewer{position:fixed;inset:0;z-index:20;background:rgba(20,24,38,.94);display:flex;flex-direction:column}
+.viewer[hidden]{display:none}
+.viewer img{flex:1;min-height:0;width:100%;object-fit:contain}
+.vbar{background:var(--card);padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.vbar p{flex:1 1 100%;margin:0;font-weight:600}
+.vbar p small{display:block;font-weight:400;color:var(--mut)}
+.vbar button{flex:1;min-height:44px}
+.btn.danger{background:var(--sunsoft);color:#b42318}
+</style>
+<section class="view" id="v-fotos">
+ <div class="card">
+  <h2>Fotos e recibos</h2>
+  <p class="mut" style="margin:6px 0 0;font-size:14px">Guarde recibos, ingressos e fotos da viagem. Os dois celulares veem as mesmas fotos. Não use para passaporte nem cartão.</p>
+  <div class="form">
+   <label>Tipo<select id="p-kind"><option>Recibo</option><option>Ingresso</option><option>Viagem</option></select></label>
+   <label>Legenda<input id="p-cap" maxlength="80" placeholder="Opcional"></label>
+   <button class="btn w" type="button" id="p-add">Adicionar foto</button>
+   <input type="file" id="p-file" accept="image/*" aria-label="Escolher foto" style="position:absolute;width:1px;height:1px;opacity:0">
+  </div>
+  <div id="pmsg" role="status" style="font-size:14px;min-height:20px;margin-top:8px;color:var(--mut)"></div>
+ </div>
+ <div class="pfilter" id="pfilter" role="group" aria-label="Filtrar fotos"></div>
+ <div class="pgrid" id="pgrid"></div>
+</section>
+<div class="viewer" id="viewer" hidden role="dialog" aria-label="Foto">
+ <img id="vimg" alt="">
+ <div class="vbar"><p id="vcap"></p><button class="btn alt" type="button" id="vcover">Usar como capa</button><button class="btn danger" type="button" id="vdel">Apagar</button><button class="btn" type="button" id="vclose">Fechar</button></div>
+</div>
 
 <section class="view" id="v-reservas">
  <p class="mut" style="margin:0 0 10px;font-size:14px">Voos e hospedagens, com valores e condições. Os números de reserva ficam fora do app.</p>
@@ -179,6 +224,7 @@ h2{font:700 18px/1.2 var(--fd);margin:0;text-wrap:balance}
  <button role="tab" data-tab="painel" aria-selected="true">Painel</button>
  <button role="tab" data-tab="reservas" aria-selected="false">Reservas</button>
  <button role="tab" data-tab="roteiro" aria-selected="false">Roteiro</button>
+ <button role="tab" data-tab="fotos" aria-selected="false">Fotos</button>
  <button role="tab" data-tab="gastos" aria-selected="false">Gastos</button>
 </nav>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -203,7 +249,7 @@ const CATS=['Alimentação','Entradas','Compras','Transporte','Outros'];
 const planOf=c=>{const m={'Alimentação':'Alimentação','Entradas':'Atividades/Ingressos','Transporte':'Transporte','Compras':'Outros'}[c];const o=D.orc.find(x=>x.cat===m);return o?o.planJ:0};
 
 /* ---------- estado ---------- */
-const S={tab:'painel',day:null,checks:{},exp:{},mode:'wait',ro:false};
+const S={tab:'painel',day:null,checks:{},exp:{},photos:{},meta:{},cover:null,pf:'Todas',view:null,mode:'wait',ro:false};
 function readOnly(){setSync('Falha ao salvar')}
 const LS={get(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 function pickDay(){const t=iso(new Date());const f=days.find(g=>iso(pd(g.data))===t)||days.find(g=>iso(pd(g.data))>t)||days[0];return f.data}
@@ -221,11 +267,11 @@ function renderItems(){
  $('daycity').textContent=[...new Set(g.items.map(r=>r.cid.replace(/\s*\(.*\)/,'')))].slice(0,3).join(' · ');
  $('dayprog').textContent=`${dn} de ${g.items.length} feitos`;
  $('daybar').style.width=(g.items.length?dn/g.items.length*100:0)+'%';
- $('items').innerHTML=g.items.map(r=>{const k=kind(r);const done=!!S.checks[r.id]?.done;const nm=r.atv.replace(/^\[(Casal|Claryssa)\]\s*/,'');
+ $('items').innerHTML=g.items.map(r=>{const k=kind(r);const done=!!S.checks[r.id]?.done;const top=/IMPERDÍVEL:/.test(r.atv);const nm=r.atv.replace(/^\[(Casal|Claryssa)\]\s*/,'').replace(/^IMPERDÍVEL:\s*/,'');
   const paid=/^Pago|^Confirmado/.test(r.st);
   return `<label class="item${done?' done':''}"><input type="checkbox" data-id="${e(r.id)}"${done?' checked':''}${S.ro?' disabled':''} aria-label="Marcar como feito: ${e(nm)}">
   <div><div class="h num">${e(r.hora)} · ${e(r.cid)}</div><div class="t">${e(nm)}</div><div class="d">${e(r.desc)}</div>
-  <div class="m">${k?`<span class="pill ${k[0]}">${k[1]}</span>`:''}${paid?`<span class="pill p-ok">${e(r.st)}</span>`:''}${!paid&&!done&&/reservar/i.test(r.desc+' '+r.atv)?'<span class="pill p-red">Reservar</span>':''}${r.jpy?`<span class="num">${e(J(r.jpy))} · ${e(B(r.brl))}</span>`:''}</div></div></label>`}).join('');
+  <div class="m">${top?'<span class="pill p-or">Imperdível</span>':''}${k?`<span class="pill ${k[0]}">${k[1]}</span>`:''}${paid?`<span class="pill p-ok">${e(r.st)}</span>`:''}${!paid&&!done&&/reservar/i.test(r.desc+' '+r.atv)?'<span class="pill p-red">Reservar</span>':''}${r.jpy?`<span class="num">${e(J(r.jpy))} · ${e(B(r.brl))}</span>`:''}</div></div></label>`}).join('');
 }
 function renderRoteiro(){renderDays();renderItems();try{renderPend()}catch{}}
 $('days').addEventListener('click',ev=>{const b=ev.target.closest('button[data-day]');if(!b)return;S.day=b.dataset.day;renderRoteiro();$('main').scrollTo({top:0})});
@@ -254,7 +300,7 @@ function renderGastos(){
  renderPainel(list,tot,plan);
  $('elist').innerHTML=list.length?list.map(x=>`<div class="exp"><div class="x"><b>${e(String(x.desc||'Sem descrição').slice(0,120))}</b><span>${e(String(x.cat||''))} · ${e(String(x.data||''))} · ${x.quem==='Claryssa'?'Claryssa':'João'}</span></div>
   <div class="v num">${e(J(x.jpy))}<small>${x.cur&&x.cur!=='JPY'?e(x.cur+' '+nf(Number(x.val)||0,2)):e(B(x.jpy*D.fx.jpybrl))}</small></div>
-  ${S.ro?'':`<button type="button" data-del="${e(String(x.id||''))}" aria-label="Apagar gasto">✕</button>`}</div>`).join(''):'<p class="mut" style="margin:0">Nenhum gasto lançado ainda. Preencha os campos acima.</p>';
+  ${x.foto?`<button type="button" data-foto="${e(String(x.foto))}" aria-label="Ver foto do recibo" style="font-size:12px;font-weight:700;color:var(--ind);padding:0 8px">Foto</button>`:''}${S.ro?'':`<button type="button" data-del="${e(String(x.id||''))}" aria-label="Apagar gasto">✕</button>`}</div>`).join(''):'<p class="mut" style="margin:0">Nenhum gasto lançado ainda. Preencha os campos acima.</p>';
 }
 function renderPend(){
  const it=dayRows.filter(r=>/reservar/i.test(r.desc+' '+r.atv)&&!/^Pago/.test(r.st)&&!S.checks[r.id]?.done);
@@ -286,13 +332,15 @@ function renderPainel(list,tot,plan){
  <line x1="0" x2="${W}" y1="${y(base).toFixed(1)}" y2="${y(base).toFixed(1)}" stroke="var(--sun)" stroke-width="1" stroke-dasharray="4 3"/></svg>
  <div class="lg"><span><i></i>gasto do dia (vermelho quando passa da média)</span><span><i class="t"></i>média planejada: ${e(J(base))}</span></div>${fora?`<p class="mut num" style="margin:8px 0 0;font-size:13px">Fora das datas da viagem (24/01 a 05/02): ${e(J(fora))}.</p>`:''}`;
 }
-$('elist').addEventListener('click',ev=>{const b=ev.target.closest('button[data-del]');if(!b||!b.dataset.del)return;const id=b.dataset.del;const old=S.exp[id];delete S.exp[id];renderGastos();saveDoc('expenses',id,null).catch(()=>{if(old)S.exp[id]=old;readOnly();renderGastos()})});
+$('elist').addEventListener('click',ev=>{const f=ev.target.closest('button[data-foto]');if(f){openViewer(f.dataset.foto);return}const b=ev.target.closest('button[data-del]');if(!b||!b.dataset.del)return;const id=b.dataset.del;const old=S.exp[id];delete S.exp[id];renderGastos();saveDoc('expenses',id,null).catch(()=>{if(old)S.exp[id]=old;readOnly();renderGastos()})});
 const msg=(t,warn)=>{const m=$('fmsg');m.textContent=t;m.style.color=warn?'var(--sun)':'var(--mut)'};
 async function addExpense(){
  const val=parseFloat(String($('f-valor').value).replace(/\./g,'').replace(',','.'));
  if(!(val>0)){msg('Informe um valor maior que zero.',true);$('f-valor').focus();return false}
  const cur=$('f-moeda').value,id='e'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
  const x={id,val,cur,jpy:Math.round(toJpy(val,cur)),cat:$('f-cat').value,quem:$('f-quem').value==='Claryssa'?'Claryssa':'João',desc:$('f-desc').value.trim().slice(0,120),data:$('f-data').value||iso(new Date()),ts:new Date().toISOString()};
+ const rec=$('f-rec').files&&$('f-rec').files[0];
+ if(rec){try{msg('Guardando a foto do recibo...');x.foto=await addPhoto(rec,'Recibo',x.desc||x.cat,id)}catch{msg('Não consegui guardar a foto; o gasto será salvo sem ela.',true)}$('f-rec').value=''}
  S.exp[id]=x;renderGastos();
  try{await saveDoc('expenses',id,x);$('f-valor').value='';$('f-desc').value='';snap();msg('Gasto salvo: '+J(x.jpy)+(x.desc?' ('+x.desc+')':'')+'. Se o valor estiver errado, apague na lista e lance de novo.');return true}
  catch(err){delete S.exp[id];readOnly();renderGastos();msg('Não foi possível salvar. Confira a conexão e o código da viagem.',true);return false}
@@ -318,6 +366,52 @@ $('f-foto').addEventListener('change',async ev=>{const file=ev.target.files&&ev.
   snap();await addExpense();
  }catch(err){msg(err&&err.code==='rate_limited'?'Muitas leituras seguidas. Tente de novo em instantes ou preencha à mão.':'Não consegui ler a nota. Preencha os campos à mão.',true)}
 });
+
+/* ---------- fotos ---------- */
+const okImg=u=>typeof u==='string'&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(u);
+const pmsg=(t,warn)=>{const m=$('pmsg');m.textContent=t;m.style.color=warn?'var(--sun)':'var(--mut)'};
+async function scale(file,max,q){const bmp=await createImageBitmap(file);const k=Math.min(1,max/Math.max(bmp.width,bmp.height));const c=document.createElement('canvas');c.width=Math.max(1,Math.round(bmp.width*k));c.height=Math.max(1,Math.round(bmp.height*k));const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(bmp,0,0,c.width,c.height);return c.toDataURL('image/jpeg',q)}
+async function addPhoto(file,kind,cap,expId){
+ const id='p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+ const th=await scale(file,320,.6);let full=await scale(file,1400,.72);
+ if(full.length>880000)full=await scale(file,1000,.6);
+ if(full.length>880000)throw new Error('grande');
+ const meta={id,kind:['Recibo','Ingresso','Viagem'].includes(kind)?kind:'Recibo',cap:String(cap||'').slice(0,80),th,ts:new Date().toISOString()};if(expId)meta.exp=expId;
+ await saveDoc('photoFull',id,{img:full});await saveDoc('photos',id,meta);
+ S.photos[id]=meta;renderFotos();return id}
+function renderFotos(){
+ const all=Object.values(S.photos).filter(x=>x&&okImg(x.th)).sort((a,b)=>String(b.ts||'').localeCompare(String(a.ts||'')));
+ const ks=['Todas','Recibo','Ingresso','Viagem'];
+ $('pfilter').innerHTML=ks.map(k=>`<button type="button" data-k="${k}" aria-pressed="${S.pf===k}">${k==='Todas'?'Todas':k==='Viagem'?'Viagem':k+'s'} · ${k==='Todas'?all.length:all.filter(x=>x.kind===k).length}</button>`).join('');
+ const list=S.pf==='Todas'?all:all.filter(x=>x.kind===S.pf);
+ const cid=(S.meta.cover||{}).id;
+ $('pgrid').innerHTML=list.length?list.map(x=>`<button type="button" data-p="${e(x.id)}" aria-label="Abrir foto: ${e(x.cap||x.kind)}"><img src="${e(x.th)}" alt="" loading="lazy">${x.id===cid?'<b title="Capa"></b>':''}<em>${e(x.cap||x.kind)}</em></button>`).join(''):'<p class="mut" style="grid-column:1/-1;margin:0">Nenhuma foto aqui ainda.</p>';
+}
+$('pfilter').addEventListener('click',ev=>{const b=ev.target.closest('button[data-k]');if(!b)return;S.pf=b.dataset.k;renderFotos()});
+$('pgrid').addEventListener('click',ev=>{const b=ev.target.closest('button[data-p]');if(b)openViewer(b.dataset.p)});
+$('p-add').addEventListener('click',()=>$('p-file').click());
+$('p-file').addEventListener('change',async ev=>{const file=ev.target.files&&ev.target.files[0];ev.target.value='';if(!file)return;
+ pmsg('Guardando a foto...');
+ try{await addPhoto(file,$('p-kind').value,$('p-cap').value);$('p-cap').value='';pmsg('Foto guardada.')}
+ catch(err){pmsg(err&&err.message==='grande'?'Essa imagem ficou grande demais mesmo reduzida. Tente outra foto.':'Não consegui guardar a foto. Confira a conexão e tente de novo.',true)}});
+async function openViewer(id){
+ const m=S.photos[id];S.view=id;$('vimg').src=m&&okImg(m.th)?m.th:'';$('vimg').alt=m?(m.cap||m.kind):'Foto';
+ $('vcap').innerHTML=`${e(m?(m.cap||m.kind):'Foto')}<small>${e(m?m.kind+' · '+String(m.ts||'').slice(0,10).split('-').reverse().join('/'):'')}</small>`;
+ $('vcover').textContent=(S.meta.cover||{}).id===id?'Tirar da capa':'Usar como capa';$('viewer').hidden=false;
+ try{const d=await getDoc('photoFull',id);if(S.view===id&&d&&okImg(d.img))$('vimg').src=d.img}catch{}
+}
+function closeViewer(){S.view=null;$('viewer').hidden=true;$('vimg').src=''}
+$('vclose').addEventListener('click',closeViewer);
+$('vdel').addEventListener('click',async()=>{const id=S.view;if(!id)return;if(!confirm('Apagar esta foto dos dois celulares?'))return;const iscover=(S.meta.cover||{}).id===id;delete S.photos[id];closeViewer();renderFotos();
+ try{await saveDoc('photos',id,null);await saveDoc('photoFull',id,null);if(iscover){await saveDoc('meta','cover',null);loadCover(null)}}catch{setSync('Falha ao salvar')}});
+$('vcover').addEventListener('click',async()=>{const id=S.view;if(!id)return;const off=(S.meta.cover||{}).id===id;
+ try{await saveDoc('meta','cover',off?null:{id});if(off)delete S.meta.cover;else S.meta.cover={id};loadCover(off?null:id);renderFotos();closeViewer();if(!off)setTab('painel')}catch{setSync('Falha ao salvar')}});
+function renderCover(){const c=$('cover');const ok=S.cover&&okImg(S.cover.img);c.hidden=!ok;c.innerHTML=ok?`<img src="${e(S.cover.img)}" alt="Foto de capa da viagem"><i></i><span>João e Claryssa · Japão 2027</span>`:''}
+async function loadCover(id){
+ if(!id){S.cover=null;try{localStorage.removeItem('jp27-cover')}catch{}renderCover();return}
+ if(S.cover&&S.cover.id===id){renderCover();return}
+ try{const d=await getDoc('photoFull',id);if(d&&okImg(d.img)){S.cover={id,img:d.img};LS.set('jp27-cover',S.cover);renderCover()}}catch{}
+}
 
 /* ---------- reservas ---------- */
 function renderReservas(){
@@ -345,7 +439,7 @@ const soft=p=>{p.catch(()=>{});return Promise.race([p,new Promise(r=>setTimeout(
 const dbReady=(async()=>{if(!CODE||!window.firebase)return null;
  try{firebase.initializeApp(CFG);const fs=firebase.firestore();try{await fs.enablePersistence({synchronizeTabs:true})}catch{}
   await firebase.auth().signInAnonymously();const base=fs.collection('trips').doc(CODE);
-  const wrap=r=>({set:d=>soft(r.set(d)),delete:()=>soft(r.delete())});
+  const wrap=r=>({set:d=>soft(r.set(d)),delete:()=>soft(r.delete()),get:()=>r.get()});
   return {doc:p=>{const i=p.indexOf('/');return wrap(base.collection(p.slice(0,i)).doc(p.slice(i+1)))},collection:c=>base.collection(c)}}
  catch(err){console.error(err);return null}})();
 async function saveDoc(col,id,data){
@@ -354,6 +448,7 @@ async function saveDoc(col,id,data){
  const ref=db.doc(col+'/'+id);
  if(data)await ref.set(data);else await ref.delete();
 }
+async function getDoc(col,id){const db=await dbReady;if(!db)return (LS.get('jp27-'+col)||{})[id]||null;const s=await db.doc(col+'/'+id).get();return s&&s.exists!==false&&s.data?s.data()||null:null}
 function listen(db,col,key,render){
  let timer=setTimeout(()=>setSync('Sem resposta ainda'),10000);
  db.collection(col).onSnapshot(s=>{
@@ -368,15 +463,15 @@ function start(h){
  const dr=h.draft||{};
  if(dr.v)$('f-valor').value=dr.v;if(dr.m)$('f-moeda').value=dr.m;if(dr.c)$('f-cat').value=dr.c;if(dr.x)$('f-desc').value=dr.x;if(dr.q)$('f-quem').value=dr.q;
  $('f-data').value=dr.d||iso(new Date());
- renderRoteiro();renderGastos();renderReservas();
- setTab(['roteiro','gastos','painel','reservas'].includes(h.tab)?h.tab:'painel');
+ renderRoteiro();renderGastos();renderReservas();renderFotos();const cc=LS.get('jp27-cover');if(cc&&okImg(cc.img)){S.cover=cc;renderCover()}
+ setTab(['roteiro','gastos','painel','reservas','fotos'].includes(h.tab)?h.tab:'painel');
  const act=document.querySelector('.days button[aria-pressed="true"]');try{act&&act.scrollIntoView({inline:'center',block:'nearest'})}catch{}
  dbReady.then(db=>{
-  if(!db){S.mode='local';S.checks=LS.get('jp27-checks')||{};S.exp=LS.get('jp27-expenses')||{};setSync('Só neste aparelho');renderRoteiro();renderGastos();
+  if(!db){S.mode='local';S.checks=LS.get('jp27-checks')||{};S.exp=LS.get('jp27-expenses')||{};S.photos=LS.get('jp27-photos')||{};renderFotos();setSync('Só neste aparelho');renderRoteiro();renderGastos();
    const n=document.createElement('form');n.className='note';n.innerHTML=CODE?'Não foi possível conectar ao banco de dados agora. O que você marcar fica salvo só neste aparelho até a conexão voltar.':'<b>Falta o código da viagem.</b> Cole abaixo o código (ou o link completo) que você recebeu. Sem ele, o que você marcar fica só neste aparelho.<div style="display:flex;gap:8px;margin-top:8px"><input id="codein" aria-label="Código da viagem" autocomplete="off" autocapitalize="off" spellcheck="false" style="flex:1;border:1px solid var(--line);border-radius:10px;padding:10px;min-height:44px;background:var(--card);color:var(--ink)"><button class="btn" type="submit">Entrar</button></div><div id="codemsg" role="status" style="margin-top:6px"></div>';
    n.addEventListener('submit',ev=>{ev.preventDefault();const c=codeIn(($('codein')||{}).value);if(!c){$('codemsg').textContent='Código inválido: ele tem pelo menos 16 letras e números.';return}try{localStorage.setItem('jp27-code',c)}catch{}location.reload()});
    $('main').prepend(n);return}
-  S.mode='db';listen(db,'checks','checks',renderRoteiro);listen(db,'expenses','exp',renderGastos);
+  S.mode='db';listen(db,'checks','checks',renderRoteiro);listen(db,'expenses','exp',renderGastos);listen(db,'photos','photos',renderFotos);listen(db,'meta','meta',()=>loadCover((S.meta.cover||{}).id));
  });
 }
 start((()=>{try{return JSON.parse(sessionStorage.getItem('jp27-ui')||'{}')}catch{return {}}})());
