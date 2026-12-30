@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Japão 2027</title>
-<meta name="theme-color" content="#27397f">
+<meta name="theme-color" content="#f7f8fb">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -17,29 +17,30 @@
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@700;900&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* Plano: app de uma tela, cabeçalho índigo fixo, conteúdo rolável, abas embaixo. Acento vermelho só para o dia ativo e alertas. */
-:root{color-scheme:light;--bg:#f3f4f8;--card:#ffffff;--ink:#161a24;--mut:#5a6272;--line:#dde1ea;--ind:#27397f;--indsoft:#e6eaf7;--sun:#cf4329;--ok:#1d7a4c;--oksoft:#dff2e7;--warn:#8f5b00;--warnsoft:#fdf0d2;--fd:"Zen Kaku Gothic New","Figtree",system-ui,sans-serif;--fb:"Figtree",system-ui,sans-serif}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#11131a;--card:#1a1d27;--ink:#eceef4;--mut:#9ba3b4;--line:#2c3140;--ind:#9fb0f2;--indsoft:#232a47;--sun:#ff7a5f;--ok:#7bd6a4;--oksoft:#18322a;--warn:#f0c264;--warnsoft:#392e17}}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#11131a;--card:#1a1d27;--ink:#eceef4;--mut:#9ba3b4;--line:#2c3140;--ind:#9fb0f2;--indsoft:#232a47;--sun:#ff7a5f;--ok:#7bd6a4;--oksoft:#18322a;--warn:#f0c264;--warnsoft:#392e17}
+:root{color-scheme:light;--bg:#f7f8fb;--card:#ffffff;--ink:#1c2233;--mut:#636a7b;--line:#e5e8f0;--ind:#27397f;--indsoft:#e9edf8;--sun:#d92d20;--sunsoft:#fde7e4;--ok:#1b8553;--oksoft:#e2f4ea;--warn:#8a5a00;--warnsoft:#fbf0d9;--fd:"Zen Kaku Gothic New","Figtree",system-ui,sans-serif;--fb:"Figtree",system-ui,sans-serif}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 var(--fb);display:flex;flex-direction:column;overflow:hidden}
 button,input,select{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--sun);outline-offset:2px}
-.hd{background:#27397f;color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px 10px;display:flex;align-items:center;gap:12px;flex:none}
+.hd{position:relative;overflow:hidden;background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line);padding:calc(12px + env(safe-area-inset-top)) 16px 10px;display:flex;align-items:center;gap:12px;flex:none}
 .hd h1{font:900 20px/1.1 var(--fd);margin:0}
-.hd small{display:block;opacity:.85;font-size:13px}
-.sync{margin-left:auto;font-size:12px;font-weight:600;border-radius:999px;padding:4px 10px;background:rgba(255,255,255,.16);white-space:nowrap}
+.hd small{display:block;color:var(--mut);font-size:13px}
+.hd>*{position:relative}
+.hd .fuji{position:absolute;right:92px;bottom:-2px;width:190px;height:auto;pointer-events:none}
+.sync{margin-left:auto;font-size:12px;font-weight:600;border-radius:999px;padding:4px 10px;background:var(--card);border:1px solid var(--line);color:var(--mut);white-space:nowrap}
 main{flex:1;overflow-y:auto;padding:14px 16px 24px}
 .view{display:none;max-width:720px;margin:0 auto}
 .view.on{display:block}
 .tabs{flex:none;display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom);background:var(--card);border-top:1px solid var(--line)}
-.tabs button{border:0;background:none;padding:12px 4px 14px;font-weight:600;font-size:14px;color:var(--mut);min-height:52px;cursor:pointer;border-top:3px solid transparent}
+.tabs button{border:0;background:none;padding:12px 4px 14px;font-weight:600;font-size:14px;color:var(--mut);min-height:52px;cursor:pointer;border-top:2px solid transparent}
 .tabs button[aria-selected="true"]{color:var(--ind);border-top-color:var(--ind)}
 h2{font:700 18px/1.2 var(--fd);margin:0;text-wrap:balance}
 .mut{color:var(--mut)}
 .note{background:var(--warnsoft);color:var(--warn);border-radius:10px;padding:10px 12px;font-size:14px;margin-bottom:12px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 1px 2px rgba(31,29,26,.04)}
+.p-red{background:var(--sunsoft);color:#b42318}
 .pill{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:1px 7px;white-space:nowrap}
 .p-ok{background:var(--oksoft);color:var(--ok)}.p-ind{background:var(--indsoft);color:var(--ind)}.p-warn{background:var(--warnsoft);color:var(--warn)}.p-n{background:var(--line);color:var(--ink)}
 .bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden}
@@ -49,7 +50,7 @@ h2{font:700 18px/1.2 var(--fd);margin:0;text-wrap:balance}
 </style>
 </head>
 <body>
-<header class="hd"><div><h1>Japão 2027</h1><small>22/01 a 07/02 · João e Claryssa</small></div><span class="sync" id="sync">Conectando</span></header>
+<header class="hd"><svg class="fuji" viewBox="0 0 190 70" aria-hidden="true"><circle cx="142" cy="20" r="11" fill="#e8523a" opacity=".85"/><path d="M8 70 78 22q5-4 10 0l6 5q4 3 8 0l5-4q5-4 10 0l68 47z" fill="#dfe5f6"/><path d="M62 33 78 22q5-4 10 0l6 5q4 3 8 0l5-4q5-4 10 0l15 10-9 4-9-6-9 7-9-7-9 7-9-6z" fill="#ffffff"/></svg><div><h1>Japão 2027</h1><small>22/01 a 07/02 · João e Claryssa</small></div><span class="sync" id="sync">Conectando</span></header>
 <main id="main">
 
 <style>
@@ -58,7 +59,7 @@ h2{font:700 18px/1.2 var(--fd);margin:0;text-wrap:balance}
 .days button b{display:block;font:700 16px/1.1 var(--fd)}
 .days button span{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
 .days button em{display:block;font-style:normal;font-size:11px;color:var(--mut);margin-top:2px}
-.days button[aria-pressed="true"]{background:var(--sun);border-color:var(--sun);color:#fff}
+.days button[aria-pressed="true"]{background:var(--ind);border-color:var(--ind);color:#fff}
 .days button[aria-pressed="true"] span,.days button[aria-pressed="true"] em{color:#fff}
 .days button.full:not([aria-pressed="true"]){border-color:var(--ok)}
 .dayhead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:6px 0 8px}
@@ -75,7 +76,7 @@ h2{font:700 18px/1.2 var(--fd);margin:0;text-wrap:balance}
 .item.done .t{text-decoration:line-through;color:var(--mut)}
 .item.done .d{display:none}
 </style>
-<section class="view on" id="v-roteiro">
+<section class="view" id="v-roteiro">
  <div class="days" id="days" role="group" aria-label="Dias da viagem"></div>
  <div class="dayhead"><h2 id="daytitle"></h2><span class="c" id="daycity"></span><span class="p num" id="dayprog"></span></div>
  <div class="bar"><i id="daybar" style="width:0"></i></div>
@@ -94,8 +95,6 @@ h2{font:700 18px/1.2 var(--fd);margin:0;text-wrap:balance}
 .form .w{grid-column:1/-1}
 .form input,.form select{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px;min-height:44px;font-weight:500;color:var(--ink);width:100%}
 .btn{border:0;border-radius:12px;padding:12px 14px;font-weight:700;min-height:46px;cursor:pointer;background:var(--ind);color:#fff}
-:root[data-theme="dark"] .btn{color:#11131a}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn{color:#11131a}}
 .btn.alt{background:var(--indsoft);color:var(--ind)}
 .btn[disabled]{opacity:.55;cursor:default}
 .photo{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}
@@ -142,6 +141,18 @@ h2{font:700 18px/1.2 var(--fd);margin:0;text-wrap:balance}
 .res .card .n{font-size:13.5px;color:var(--mut);margin-top:6px;overflow-wrap:anywhere}
 </style>
 <style>
+.rings{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ring{text-align:center;padding:14px 10px}
+.ring h2{font-size:15px;color:var(--mut);font-family:var(--fb);font-weight:600}
+.ring svg{display:block;width:min(100%,132px);height:auto;margin:8px auto 6px}
+.ring b{display:block;font:700 17px/1.2 var(--fd)}
+.ring span{display:block;font-size:13px;color:var(--mut);margin-top:2px}
+.ring .st{font-weight:700;margin-top:6px}
+.pend h2{display:flex;align-items:center;gap:8px}
+.pend button{display:flex;gap:10px;align-items:baseline;width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:none;padding:10px 0;cursor:pointer}
+.pend button:first-of-type{margin-top:10px}
+.pend button b{flex:none;font-size:13px;color:#b42318;font-variant-numeric:tabular-nums}
+.pend button span{font-weight:600;line-height:1.3}
 .meta b{display:block;font:700 28px/1.1 var(--fd);margin-top:4px}
 .meta .row{display:flex;gap:8px;align-items:baseline;font-size:14px;margin:10px 0 5px}
 .meta .row span{margin-left:auto}
@@ -150,9 +161,10 @@ h2{font:700 18px/1.2 var(--fd);margin:0;text-wrap:balance}
 .chart .lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;background:var(--ind)}
 .chart .lg i.t{background:none;border-top:2px dashed var(--sun);height:0;width:14px;vertical-align:middle}
 </style>
-<section class="view" id="v-painel">
- <div class="sum" id="sum"></div>
- <div class="card meta" id="meta" style="margin-top:12px"></div>
+<section class="view on" id="v-painel">
+ <div class="rings" id="meta"></div>
+ <div class="card" id="pend" style="margin-top:12px" hidden></div>
+ <div class="sum" id="sum" style="margin-top:12px"></div>
  <div class="card chart" id="chart" style="margin-top:12px"></div>
  <div class="cats card" id="cats" style="margin-top:12px"></div>
  <div class="card" id="acerto" style="margin-top:12px"></div>
@@ -164,10 +176,10 @@ h2{font:700 18px/1.2 var(--fd);margin:0;text-wrap:balance}
 </section>
 </main>
 <nav class="tabs" role="tablist">
- <button role="tab" data-tab="roteiro" aria-selected="true">Roteiro</button>
- <button role="tab" data-tab="gastos" aria-selected="false">Gastos</button>
- <button role="tab" data-tab="painel" aria-selected="false">Painel</button>
+ <button role="tab" data-tab="painel" aria-selected="true">Painel</button>
  <button role="tab" data-tab="reservas" aria-selected="false">Reservas</button>
+ <button role="tab" data-tab="roteiro" aria-selected="false">Roteiro</button>
+ <button role="tab" data-tab="gastos" aria-selected="false">Gastos</button>
 </nav>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -191,7 +203,7 @@ const CATS=['Alimentação','Entradas','Compras','Transporte','Outros'];
 const planOf=c=>{const m={'Alimentação':'Alimentação','Entradas':'Atividades/Ingressos','Transporte':'Transporte','Compras':'Outros'}[c];const o=D.orc.find(x=>x.cat===m);return o?o.planJ:0};
 
 /* ---------- estado ---------- */
-const S={tab:'roteiro',day:null,checks:{},exp:{},mode:'wait',ro:false};
+const S={tab:'painel',day:null,checks:{},exp:{},mode:'wait',ro:false};
 function readOnly(){setSync('Falha ao salvar')}
 const LS={get(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 function pickDay(){const t=iso(new Date());const f=days.find(g=>iso(pd(g.data))===t)||days.find(g=>iso(pd(g.data))>t)||days[0];return f.data}
@@ -213,9 +225,9 @@ function renderItems(){
   const paid=/^Pago|^Confirmado/.test(r.st);
   return `<label class="item${done?' done':''}"><input type="checkbox" data-id="${e(r.id)}"${done?' checked':''}${S.ro?' disabled':''} aria-label="Marcar como feito: ${e(nm)}">
   <div><div class="h num">${e(r.hora)} · ${e(r.cid)}</div><div class="t">${e(nm)}</div><div class="d">${e(r.desc)}</div>
-  <div class="m">${k?`<span class="pill ${k[0]}">${k[1]}</span>`:''}${paid?`<span class="pill p-ok">${e(r.st)}</span>`:''}${r.jpy?`<span class="num">${e(J(r.jpy))} · ${e(B(r.brl))}</span>`:''}</div></div></label>`}).join('');
+  <div class="m">${k?`<span class="pill ${k[0]}">${k[1]}</span>`:''}${paid?`<span class="pill p-ok">${e(r.st)}</span>`:''}${!paid&&!done&&/reservar/i.test(r.desc+' '+r.atv)?'<span class="pill p-red">Reservar</span>':''}${r.jpy?`<span class="num">${e(J(r.jpy))} · ${e(B(r.brl))}</span>`:''}</div></div></label>`}).join('');
 }
-function renderRoteiro(){renderDays();renderItems()}
+function renderRoteiro(){renderDays();renderItems();try{renderPend()}catch{}}
 $('days').addEventListener('click',ev=>{const b=ev.target.closest('button[data-day]');if(!b)return;S.day=b.dataset.day;renderRoteiro();$('main').scrollTo({top:0})});
 const wq={};
 $('items').addEventListener('change',ev=>{const c=ev.target.closest('input[data-id]');if(!c)return;const id=c.dataset.id;
@@ -244,22 +256,33 @@ function renderGastos(){
   <div class="v num">${e(J(x.jpy))}<small>${x.cur&&x.cur!=='JPY'?e(x.cur+' '+nf(Number(x.val)||0,2)):e(B(x.jpy*D.fx.jpybrl))}</small></div>
   ${S.ro?'':`<button type="button" data-del="${e(String(x.id||''))}" aria-label="Apagar gasto">✕</button>`}</div>`).join(''):'<p class="mut" style="margin:0">Nenhum gasto lançado ainda. Preencha os campos acima.</p>';
 }
+function renderPend(){
+ const it=dayRows.filter(r=>/reservar/i.test(r.desc+' '+r.atv)&&!/^Pago/.test(r.st)&&!S.checks[r.id]?.done);
+ const b=$('pend');b.hidden=!it.length;b.className='card pend';
+ b.innerHTML=it.length?`<h2><span class="pill p-red">${it.length}</span> Falta reservar</h2>`+it.map(r=>`<button type="button" data-go="${e(r.data)}"><b>${e(r.data.slice(0,5))}</b><span>${e(r.atv.replace(/^\[(Casal|Claryssa)\]\s*/,'').replace(/^IMPERDÍVEL:\s*/,''))}</span></button>`).join('')+'<p class="mut" style="margin:8px 0 0;font-size:13px">Quando reservar, marque o item no Roteiro e ele sai desta lista.</p>':'';
+}
 const T0=new Date(2027,0,24),T1=new Date(2027,1,5),DAYMS=86400000;
 const tripDays=[];for(let d=new Date(T0);d<=T1;d=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1))tripDays.push(iso(d));
 function renderPainel(list,tot,plan){
  const today=iso(new Date()),n=tripDays.length,base=plan/n;
  const left=today<tripDays[0]?n:today>tripDays[n-1]?0:n-tripDays.indexOf(today);
- const rest=plan-tot,meta=left?Math.max(0,rest)/left:0;
  const hoje=list.filter(x=>x.data===today).reduce((s,x)=>s+x.jpy,0);
+ const rest=plan-tot,meta=left?Math.max(0,plan-(tot-hoje))/left:0;
  const st=today<tripDays[0]?'A viagem ainda não começou: esta é a meta média por dia.':left?`Restam ${left} ${left===1?'dia':'dias'} de viagem.`:'Viagem encerrada.';
- $('meta').innerHTML=`<h2>Meta diária</h2><b class="num">${e(J(meta))}</b><span class="mut num">${e(B(meta*D.fx.jpybrl))} por dia · ${e(st)}</span>
- <div class="row"><b>Hoje</b><span class="num">${e(J(hoje))} de ${e(J(meta))}</span></div><div class="bar"><i class="${meta&&hoje>meta?'over':''}" style="width:${meta?Math.min(100,hoje/meta*100).toFixed(1):(hoje?100:0)}%"></i></div>
- <div class="row"><b>${rest>=0?'Saldo do planejado':'Acima do planejado'}</b><span class="num">${e(J(Math.abs(rest)))} · ${e(B(Math.abs(rest)*D.fx.jpybrl))}</span></div><div class="bar"><i class="${rest<0?'over':''}" style="width:${plan?Math.min(100,tot/plan*100).toFixed(1):0}%"></i></div>`;
+ const ring=(p,col)=>{const c=2*Math.PI*42,k=Math.max(0,Math.min(1,p));return `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" fill="none" stroke="var(--line)" stroke-width="10"/><circle cx="50" cy="50" r="42" fill="none" stroke="${col}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${(c*(1-k)).toFixed(1)}" transform="rotate(-90 50 50)"/><text x="50" y="56" text-anchor="middle" font-size="20" font-weight="700" fill="var(--ink)" font-family="Figtree,system-ui,sans-serif">${Math.round(p*100)}%</text></svg>`};
+ const col=p=>p>1?'var(--sun)':p>=.8?'#d98a00':'var(--ok)';
+ const pd1=meta?hoje/meta:(hoje?2:0),pv=plan?tot/plan:0,sobra=meta-hoje;
+ const dn=today<tripDays[0]?null:left?n-left+1:null;
+ $('meta').innerHTML=`<div class="card ring"><h2>${dn?'Hoje · dia '+dn+' de '+n:'Meta de um dia'}</h2>${ring(pd1,col(pd1))}<b class="num">${e(J(hoje))} de ${e(J(meta))}</b><span class="num">${e(B(meta*D.fx.jpybrl))} por dia</span>
+ <span class="st num" style="color:${sobra<0?'var(--sun)':'var(--ok)'}">${dn?(sobra<0?'Passou '+e(J(-sobra)):'Sobra '+e(J(sobra))+' hoje'):e(today<tripDays[0]?'A viagem começa em 24/01':'Viagem encerrada')}</span></div>
+ <div class="card ring"><h2>Viagem toda</h2>${ring(pv,col(pv))}<b class="num">${e(J(tot))} de ${e(J(plan))}</b><span class="num">${e(B(tot*D.fx.jpybrl))} gastos</span>
+ <span class="st num" style="color:${rest<0?'var(--sun)':'var(--ok)'}">${rest<0?'Acima em '+e(J(-rest)):'Saldo '+e(J(rest))}</span></div>`;
+ renderPend();
  const by=tripDays.map(d=>list.filter(x=>x.data===d).reduce((s,x)=>s+x.jpy,0));
  const fora=list.filter(x=>!tripDays.includes(x.data)).reduce((s,x)=>s+x.jpy,0);
  const mx=Math.max(base,...by,1)*1.12,W=n*24,H=110,y=v=>H-v/mx*H;
  $('chart').innerHTML=`<h2>Gasto por dia</h2><svg viewBox="0 0 ${W} ${H+16}" role="img" aria-label="Gasto por dia da viagem, em ienes, comparado à meta média de ${e(J(base))}">
- ${by.map((v,i)=>`<rect x="${i*24+4}" y="${y(v).toFixed(1)}" width="16" height="${(H-y(v)).toFixed(1)}" rx="3" fill="${v>base?'var(--sun)':'var(--ind)'}"><title>${e(tripDays[i].slice(8)+'/'+tripDays[i].slice(5,7)+': '+J(v))}</title></rect><text x="${i*24+12}" y="${H+12}" text-anchor="middle" font-size="8" fill="${tripDays[i]===today?'var(--sun)':'var(--mut)'}" font-weight="${tripDays[i]===today?700:400}">${e(tripDays[i].slice(8))}</text>`).join('')}
+ ${by.map((v,i)=>`<rect x="${i*24+4}" y="${y(v).toFixed(1)}" width="16" height="${(H-y(v)).toFixed(1)}" rx="3" fill="${v>base?'var(--sun)':'var(--ind)'}"><title>${e(tripDays[i].slice(8)+'/'+tripDays[i].slice(5,7)+': '+J(v))}</title></rect><text x="${i*24+12}" y="${H+12}" text-anchor="middle" font-size="8" fill="${tripDays[i]===today?'var(--ind)':'var(--mut)'}" font-weight="${tripDays[i]===today?700:400}">${e(tripDays[i].slice(8))}</text>`).join('')}
  <line x1="0" x2="${W}" y1="${y(base).toFixed(1)}" y2="${y(base).toFixed(1)}" stroke="var(--sun)" stroke-width="1" stroke-dasharray="4 3"/></svg>
  <div class="lg"><span><i></i>gasto do dia (vermelho quando passa da média)</span><span><i class="t"></i>média planejada: ${e(J(base))}</span></div>${fora?`<p class="mut num" style="margin:8px 0 0;font-size:13px">Fora das datas da viagem (24/01 a 05/02): ${e(J(fora))}.</p>`:''}`;
 }
@@ -307,6 +330,7 @@ function renderReservas(){
 
 /* ---------- abas e estado entre versões ---------- */
 function setTab(t){S.tab=t;document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+t));document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));$('main').scrollTo({top:0});snap()}
+$('pend').addEventListener('click',ev=>{const b=ev.target.closest('button[data-go]');if(!b)return;S.day=b.dataset.go;renderRoteiro();setTab('roteiro')});
 document.querySelector('.tabs').addEventListener('click',ev=>{const b=ev.target.closest('button[data-tab]');if(b)setTab(b.dataset.tab)});
 const draft=()=>({v:$('f-valor').value,m:$('f-moeda').value,c:$('f-cat').value,d:$('f-data').value,x:$('f-desc').value,q:$('f-quem').value});
 function snap(){try{sessionStorage.setItem('jp27-ui',JSON.stringify({tab:S.tab,day:S.day,draft:draft()}))}catch{}}
@@ -345,7 +369,7 @@ function start(h){
  if(dr.v)$('f-valor').value=dr.v;if(dr.m)$('f-moeda').value=dr.m;if(dr.c)$('f-cat').value=dr.c;if(dr.x)$('f-desc').value=dr.x;if(dr.q)$('f-quem').value=dr.q;
  $('f-data').value=dr.d||iso(new Date());
  renderRoteiro();renderGastos();renderReservas();
- if(['roteiro','gastos','painel','reservas'].includes(h.tab))setTab(h.tab);
+ setTab(['roteiro','gastos','painel','reservas'].includes(h.tab)?h.tab:'painel');
  const act=document.querySelector('.days button[aria-pressed="true"]');try{act&&act.scrollIntoView({inline:'center',block:'nearest'})}catch{}
  dbReady.then(db=>{
   if(!db){S.mode='local';S.checks=LS.get('jp27-checks')||{};S.exp=LS.get('jp27-expenses')||{};setSync('Só neste aparelho');renderRoteiro();renderGastos();
