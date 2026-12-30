@@ -33,8 +33,8 @@ button,input,select{font:inherit;color:inherit}
 main{flex:1;overflow-y:auto;padding:14px 16px 24px}
 .view{display:none;max-width:720px;margin:0 auto}
 .view.on{display:block}
-.tabs{flex:none;display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom);background:var(--card);border-top:1px solid var(--line)}
-.tabs button{border:0;background:none;padding:12px 2px 14px;font-weight:600;font-size:13px;color:var(--mut);min-height:52px;cursor:pointer;border-top:2px solid transparent}
+.tabs{flex:none;display:grid;grid-template-columns:repeat(3,1fr);padding-bottom:env(safe-area-inset-bottom);background:var(--card);border-top:1px solid var(--line)}
+.tabs button{border:0;background:none;padding:12px 4px 14px;font-weight:600;font-size:14px;color:var(--mut);min-height:52px;cursor:pointer;border-top:2px solid transparent}
 .tabs button[aria-selected="true"]{color:var(--ind);border-top-color:var(--ind)}
 h2{font:700 18px/1.2 var(--fd);margin:0;text-wrap:balance}
 .mut{color:var(--mut)}
@@ -42,6 +42,26 @@ h2{font:700 18px/1.2 var(--fd);margin:0;text-wrap:balance}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 1px 2px rgba(31,29,26,.04)}
 .p-red{background:var(--sunsoft);color:#b42318}
 .p-or{background:#fff0df;color:#b4530a}
+.mbtn{flex:none;width:44px;height:44px;margin-left:-8px;border:0;background:none;border-radius:12px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;cursor:pointer}
+.mbtn i{display:block;width:20px;height:2px;border-radius:2px;background:var(--ink)}
+.drawer{position:fixed;inset:0;z-index:15;background:rgba(20,24,38,.38)}
+.drawer[hidden]{display:none}
+.dpanel{position:absolute;left:0;top:0;bottom:0;width:min(86vw,340px);background:var(--card);padding:calc(14px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));overflow-y:auto;box-shadow:4px 0 24px rgba(20,24,38,.16)}
+.dtop{display:flex;align-items:center;margin-bottom:12px}
+.dtop b{font:900 20px/1 var(--fd);flex:1}
+.dtop button{border:0;background:var(--bg);border-radius:10px;width:44px;height:44px;cursor:pointer;color:var(--mut)}
+#q{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:11px 12px;min-height:46px}
+.qres{display:flex;flex-direction:column}
+.qres button{display:flex;gap:8px;align-items:baseline;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:10px 2px;cursor:pointer;width:100%}
+.qres button span{font-weight:600;line-height:1.3}
+.qres button .pill{flex:none;font-weight:700}
+.qres p{margin:10px 2px;font-size:14px;color:var(--mut)}
+.dnav{display:flex;flex-direction:column;margin-top:10px}
+.dnav button{text-align:left;border:0;background:none;padding:13px 10px;border-radius:12px;font-weight:600;font-size:16px;cursor:pointer;min-height:48px}
+.dnav button[aria-current="page"]{background:var(--indsoft);color:var(--ind)}
+.guia .card{margin-bottom:10px}
+.guia h2{font-size:16px}
+.guia p{margin:6px 0 0;font-size:14.5px;color:var(--mut)}
 .pill{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:1px 7px;white-space:nowrap}
 .p-ok{background:var(--oksoft);color:var(--ok)}.p-ind{background:var(--indsoft);color:var(--ind)}.p-warn{background:var(--warnsoft);color:var(--warn)}.p-n{background:var(--line);color:var(--ink)}
 .bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden}
@@ -51,7 +71,7 @@ h2{font:700 18px/1.2 var(--fd);margin:0;text-wrap:balance}
 </style>
 </head>
 <body>
-<header class="hd"><svg class="fuji" viewBox="0 0 190 70" aria-hidden="true"><circle cx="142" cy="20" r="11" fill="#e8523a" opacity=".85"/><path d="M8 70 78 22q5-4 10 0l6 5q4 3 8 0l5-4q5-4 10 0l68 47z" fill="#dfe5f6"/><path d="M62 33 78 22q5-4 10 0l6 5q4 3 8 0l5-4q5-4 10 0l15 10-9 4-9-6-9 7-9-7-9 7-9-6z" fill="#ffffff"/></svg><div><h1>Japão 2027</h1><small>22/01 a 07/02 · João e Claryssa</small></div><span class="sync" id="sync">Conectando</span></header>
+<header class="hd"><button type="button" id="menu" class="mbtn" aria-label="Abrir menu"><i></i><i></i><i></i></button><svg class="fuji" viewBox="0 0 190 70" aria-hidden="true"><circle cx="142" cy="20" r="11" fill="#e8523a" opacity=".85"/><path d="M8 70 78 22q5-4 10 0l6 5q4 3 8 0l5-4q5-4 10 0l68 47z" fill="#dfe5f6"/><path d="M62 33 78 22q5-4 10 0l6 5q4 3 8 0l5-4q5-4 10 0l15 10-9 4-9-6-9 7-9-7-9 7-9-6z" fill="#ffffff"/></svg><div><h1>Japão 2027</h1><small>22/01 a 07/02 · João e Claryssa</small></div><span class="sync" id="sync">Conectando</span></header>
 <main id="main">
 
 <style>
@@ -215,6 +235,15 @@ h2{font:700 18px/1.2 var(--fd);margin:0;text-wrap:balance}
  <div class="vbar"><p id="vcap"></p><button class="btn alt" type="button" id="vcover">Usar como capa</button><button class="btn danger" type="button" id="vdel">Apagar</button><button class="btn" type="button" id="vclose">Fechar</button></div>
 </div>
 
+<section class="view guia" id="v-guia">
+ <div class="card"><h2>Painel</h2><p>O anel da esquerda mostra quanto da meta de hoje já foi gasto: verde, laranja a partir de 80% e vermelho quando passa. O que sobrar hoje aumenta a meta de amanhã. O anel da direita é a viagem inteira.</p></div>
+ <div class="card"><h2>Roteiro</h2><p>Toque no dia no alto e marque cada passeio feito. A etiqueta laranja indica os imperdíveis; a vermelha "Reservar" some quando você marca o item.</p></div>
+ <div class="card"><h2>Gastos</h2><p>Lance valor, moeda, categoria e quem pagou. A foto do recibo é opcional. Valores em real ou dólar são convertidos para iene pelo câmbio do roteiro. O encontro de contas fica no Painel.</p></div>
+ <div class="card"><h2>Fotos</h2><p>Guarde recibos, ingressos e fotos da viagem. Abra uma foto e toque em "Usar como capa" para pô-la no topo do Painel. Não guarde passaporte nem cartão.</p></div>
+ <div class="card"><h2>Reservas</h2><p>Voos e hotéis com valores e condições de cancelamento. Os números de reserva ficam fora do app.</p></div>
+ <div class="card"><h2>Sem internet</h2><p>O app abre e aceita lançamentos offline. Quando a conexão volta, tudo sincroniza entre os dois celulares; o aviso no alto mostra o estado.</p></div>
+</section>
+
 <section class="view" id="v-reservas">
  <p class="mut" style="margin:0 0 10px;font-size:14px">Voos e hospedagens, com valores e condições. Os números de reserva ficam fora do app.</p>
  <div class="res" id="res"></div>
@@ -222,11 +251,24 @@ h2{font:700 18px/1.2 var(--fd);margin:0;text-wrap:balance}
 </main>
 <nav class="tabs" role="tablist">
  <button role="tab" data-tab="painel" aria-selected="true">Painel</button>
- <button role="tab" data-tab="reservas" aria-selected="false">Reservas</button>
  <button role="tab" data-tab="roteiro" aria-selected="false">Roteiro</button>
- <button role="tab" data-tab="fotos" aria-selected="false">Fotos</button>
  <button role="tab" data-tab="gastos" aria-selected="false">Gastos</button>
 </nav>
+<div class="drawer" id="drawer" hidden>
+ <div class="dpanel" role="dialog" aria-label="Menu">
+  <div class="dtop"><b>Menu</b><button type="button" id="dclose" aria-label="Fechar menu">✕</button></div>
+  <input id="q" type="search" placeholder="Buscar passeio, hotel, gasto, foto" aria-label="Buscar no app" autocomplete="off">
+  <div id="qres" class="qres"></div>
+  <div class="dnav" id="dnav">
+   <button type="button" data-tab="painel">Painel</button>
+   <button type="button" data-tab="reservas">Reservas</button>
+   <button type="button" data-tab="roteiro">Roteiro</button>
+   <button type="button" data-tab="fotos">Fotos</button>
+   <button type="button" data-tab="gastos">Gastos</button>
+   <button type="button" data-tab="guia">Guia rápido</button>
+  </div>
+ </div>
+</div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -413,6 +455,25 @@ async function loadCover(id){
  try{const d=await getDoc('photoFull',id);if(d&&okImg(d.img)){S.cover={id,img:d.img};LS.set('jp27-cover',S.cover);renderCover()}}catch{}
 }
 
+/* ---------- menu e busca ---------- */
+const fold=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function openMenu(){$('drawer').hidden=false}
+function closeMenu(){$('drawer').hidden=true;$('q').value='';$('qres').innerHTML=''}
+$('menu').addEventListener('click',openMenu);$('dclose').addEventListener('click',closeMenu);
+$('drawer').addEventListener('click',ev=>{if(ev.target===$('drawer'))closeMenu()});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'){if(!$('viewer').hidden)closeViewer();else if(!$('drawer').hidden)closeMenu()}});
+$('dnav').addEventListener('click',ev=>{const b=ev.target.closest('button[data-tab]');if(!b)return;const t=b.dataset.tab;closeMenu();setTab(t)});
+let QR=[];
+$('q').addEventListener('input',()=>{const q=fold($('q').value.trim());QR=[];
+ if(q.length<2){$('qres').innerHTML='';return}
+ for(const r of dayRows){if(fold(r.atv+' '+r.desc+' '+r.cid).includes(q))QR.push({k:r.cat==='Hospedagem'||r.cat==='Passagens Aéreas'?'Reserva':'Roteiro',c:r.cat==='Hospedagem'||r.cat==='Passagens Aéreas'?'p-ok':'p-ind',t:r.data.slice(0,5)+' · '+r.atv.replace(/^\[(Casal|Claryssa)\]\s*/,'').replace(/^IMPERDÍVEL:\s*/,''),go:()=>{S.day=r.data;renderRoteiro();setTab('roteiro')}})}
+ for(const x of Object.values(S.exp)){if(x&&fold((x.desc||'')+' '+(x.cat||'')).includes(q))QR.push({k:'Gasto',c:'p-warn',t:(x.desc||x.cat)+' · '+J(x.jpy),go:()=>setTab('gastos')})}
+ for(const x of Object.values(S.photos)){if(x&&fold((x.cap||'')+' '+(x.kind||'')).includes(q))QR.push({k:'Foto',c:'p-or',t:x.cap||x.kind,go:()=>{setTab('fotos');openViewer(x.id)}})}
+ QR=QR.slice(0,14);
+ $('qres').innerHTML=QR.length?QR.map((r,i)=>`<button type="button" data-i="${i}"><span class="pill ${r.c}">${r.k}</span><span>${e(r.t)}</span></button>`).join(''):'<p>Nada encontrado. Tente outra palavra.</p>';
+});
+$('qres').addEventListener('click',ev=>{const b=ev.target.closest('button[data-i]');if(!b)return;const r=QR[+b.dataset.i];closeMenu();if(r)r.go()});
+
 /* ---------- reservas ---------- */
 function renderReservas(){
  const rs=D.rows.filter(r=>r.cat==='Hospedagem'||r.cat==='Passagens Aéreas'||/Voo de Volta/.test(r.atv));
@@ -423,7 +484,7 @@ function renderReservas(){
 }
 
 /* ---------- abas e estado entre versões ---------- */
-function setTab(t){S.tab=t;document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+t));document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));$('main').scrollTo({top:0});snap()}
+function setTab(t){S.tab=t;document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+t));document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));document.querySelectorAll('#dnav button').forEach(b=>{if(b.dataset.tab===t)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});$('main').scrollTo({top:0});snap()}
 $('pend').addEventListener('click',ev=>{const b=ev.target.closest('button[data-go]');if(!b)return;S.day=b.dataset.go;renderRoteiro();setTab('roteiro')});
 document.querySelector('.tabs').addEventListener('click',ev=>{const b=ev.target.closest('button[data-tab]');if(b)setTab(b.dataset.tab)});
 const draft=()=>({v:$('f-valor').value,m:$('f-moeda').value,c:$('f-cat').value,d:$('f-data').value,x:$('f-desc').value,q:$('f-quem').value});
@@ -464,7 +525,7 @@ function start(h){
  if(dr.v)$('f-valor').value=dr.v;if(dr.m)$('f-moeda').value=dr.m;if(dr.c)$('f-cat').value=dr.c;if(dr.x)$('f-desc').value=dr.x;if(dr.q)$('f-quem').value=dr.q;
  $('f-data').value=dr.d||iso(new Date());
  renderRoteiro();renderGastos();renderReservas();renderFotos();const cc=LS.get('jp27-cover');if(cc&&okImg(cc.img)){S.cover=cc;renderCover()}
- setTab(['roteiro','gastos','painel','reservas','fotos'].includes(h.tab)?h.tab:'painel');
+ setTab(['roteiro','gastos','painel','reservas','fotos','guia'].includes(h.tab)?h.tab:'painel');
  const act=document.querySelector('.days button[aria-pressed="true"]');try{act&&act.scrollIntoView({inline:'center',block:'nearest'})}catch{}
  dbReady.then(db=>{
   if(!db){S.mode='local';S.checks=LS.get('jp27-checks')||{};S.exp=LS.get('jp27-expenses')||{};S.photos=LS.get('jp27-photos')||{};renderFotos();setSync('Só neste aparelho');renderRoteiro();renderGastos();
