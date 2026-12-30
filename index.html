@@ -42,6 +42,13 @@ h2{font:700 18px/1.2 var(--fd);margin:0;text-wrap:balance}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 1px 2px rgba(31,29,26,.04)}
 .p-red{background:var(--sunsoft);color:#b42318}
 .p-or{background:#fff0df;color:#b4530a}
+.hd{border-bottom:3px solid #f6a55a}
+.mbtn i{background:#f08a24}
+.tabs button[aria-selected="true"]{border-top-color:#f08a24}
+.bar i{background:#f08a24}.bar i.over{background:var(--sun)}
+.card.ring h2{color:#b4530a}
+.card.ring,.card.pend,.sum .card{border-top:3px solid #f6a55a}
+.item{border-left:3px solid #f6c79a}
 .mbtn{flex:none;width:44px;height:44px;margin-left:-8px;border:0;background:none;border-radius:12px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;cursor:pointer}
 .mbtn i{display:block;width:20px;height:2px;border-radius:2px;background:var(--ink)}
 .drawer{position:fixed;inset:0;z-index:15;background:rgba(20,24,38,.38)}
@@ -236,9 +243,9 @@ h2{font:700 18px/1.2 var(--fd);margin:0;text-wrap:balance}
 </div>
 
 <section class="view guia" id="v-guia">
- <div class="card"><h2>Painel</h2><p>O anel da esquerda mostra quanto da meta de hoje já foi gasto: verde, laranja a partir de 80% e vermelho quando passa. O que sobrar hoje aumenta a meta de amanhã. O anel da direita é a viagem inteira.</p></div>
+ <div class="card"><h2>Painel</h2><p>O anel da esquerda mostra quanto da meta de hoje já foi gasto: verde, laranja a partir de 80% e vermelho quando passa. O que sobrar hoje aumenta a meta de amanhã. O anel da direita é a viagem inteira, somando os hotéis já reservados e os gastos lançados, sem as passagens.</p></div>
  <div class="card"><h2>Roteiro</h2><p>Toque no dia no alto e marque cada passeio feito. A etiqueta laranja indica os imperdíveis; a vermelha "Reservar" some quando você marca o item.</p></div>
- <div class="card"><h2>Gastos</h2><p>Lance valor, moeda, categoria e quem pagou. A foto do recibo é opcional. Valores em real ou dólar são convertidos para iene pelo câmbio do roteiro. O encontro de contas fica no Painel.</p></div>
+ <div class="card"><h2>Gastos</h2><p>Lance valor, moeda, categoria e quem pagou. A foto do recibo é opcional. Valores em real ou dólar são convertidos para iene pelo câmbio do roteiro. O encontro de contas fica no Painel: tudo é dividido meio a meio, os hotéis já entram sozinhos e as passagens ficam fora. Ingressos comprados antes da viagem também devem ser lançados aqui.</p></div>
  <div class="card"><h2>Fotos</h2><p>Guarde recibos, ingressos e fotos da viagem. Abra uma foto e toque em "Usar como capa" para pô-la no topo do Painel. Não guarde passaporte nem cartão.</p></div>
  <div class="card"><h2>Reservas</h2><p>Voos e hotéis com valores e condições de cancelamento. Os números de reserva ficam fora do app.</p></div>
  <div class="card"><h2>Sem internet</h2><p>O app abre e aceita lançamentos offline. Quando a conexão volta, tudo sincroniza entre os dois celulares; o aviso no alto mostra o estado.</p></div>
@@ -288,6 +295,7 @@ const dayRows=D.rows.filter(r=>!r.dia.startsWith('Dias'));
 const days=[];
 for(const r of dayRows){let g=days.find(x=>x.data===r.data);if(!g){g={data:r.data,dia:r.dia,items:[]};days.push(g)}g.items.push(r)}
 const CATS=['Alimentação','Entradas','Compras','Transporte','Outros'];
+const HOT=D.rows.filter(r=>r.cat==='Hospedagem'),HOTJ=HOT.reduce((s,r)=>s+r.jpy,0),PLANH=(D.orc.find(x=>x.cat==='Hospedagem')||{}).planJ||0;
 const planOf=c=>{const m={'Alimentação':'Alimentação','Entradas':'Atividades/Ingressos','Transporte':'Transporte','Compras':'Outros'}[c];const o=D.orc.find(x=>x.cat===m);return o?o.planJ:0};
 
 /* ---------- estado ---------- */
@@ -331,14 +339,16 @@ function renderGastos(){
  const list=Object.values(S.exp).filter(x=>x&&typeof x.jpy==='number').sort((a,b)=>String(b.ts||'').localeCompare(String(a.ts||'')));
  const tot=list.reduce((s,x)=>s+x.jpy,0);
  const plan=CATS.slice(0,4).reduce((s,c)=>s+planOf(c),0);
- $('sum').innerHTML=`<div class="card"><span>Gasto até agora</span><b class="num">${e(J(tot))}</b><span class="num">${e(B(tot*D.fx.jpybrl))}</span></div>
- <div class="card"><span>Planejado para gastar na viagem</span><b class="num">${e(J(plan))}</b><span class="num">${e(B(plan*D.fx.jpybrl))} · sem hotéis e voos</span></div>
- <div class="card"><span>Notas lançadas</span><b class="num">${list.length}</b><span>${list.length?'última: '+e(String(list[0].desc||'').slice(0,40)):'nenhuma ainda'}</span></div>`;
+ $('sum').innerHTML=`<div class="card"><span>Hospedagem já reservada</span><b class="num">${e(J(HOTJ))}</b><span class="num">${e(B(HOTJ*D.fx.jpybrl))} · ${HOT.length} hotéis</span></div>
+ <div class="card"><span>Gastos lançados</span><b class="num">${e(J(tot))}</b><span class="num">${e(B(tot*D.fx.jpybrl))} · ${list.length} ${list.length===1?'lançamento':'lançamentos'}</span></div>
+ <div class="card"><span>Planejado para o dia a dia</span><b class="num">${e(J(plan))}</b><span class="num">${e(B(plan*D.fx.jpybrl))} · comida, passeios, transporte e compras</span></div>`;
  $('cats').innerHTML='<h2>Por categoria</h2>'+CATS.map(c=>{const v=list.filter(x=>x.cat===c).reduce((s,x)=>s+x.jpy,0);const p=c==='Outros'?0:planOf(c);const over=p&&v>p;
   return `<div class="cat"><div class="top"><b>${e(c==='Compras'?'Compras e lembranças':c)}</b><span class="num">${e(J(v))}${p?` de ${e(J(p))}`:''}</span></div><div class="bar"><i class="${over?'over':''}" style="width:${p?Math.min(100,v/p*100).toFixed(1):(v?100:0)}%"></i></div></div>`}).join('');
- const pj=list.filter(x=>x.quem!=='Claryssa').reduce((s,x)=>s+x.jpy,0),pc=tot-pj,half=tot/2,dif=pj-half;
- $('acerto').innerHTML=`<h2>Encontro de contas</h2><div class="cat" style="margin-top:10px"><div class="top"><b>João pagou</b><span class="num">${e(J(pj))} · ${e(B(pj*D.fx.jpybrl))}</span></div><div class="top"><b>Claryssa pagou</b><span class="num">${e(J(pc))} · ${e(B(pc*D.fx.jpybrl))}</span></div></div>
- <p class="mut" style="margin:8px 0 0;font-size:14px">${tot?(Math.abs(dif)<1?'Dividindo meio a meio, está tudo certo.':`Dividindo meio a meio, ${dif>0?'Claryssa':'João'} acerta ${e(J(Math.abs(dif)))} (${e(B(Math.abs(dif)*D.fx.jpybrl))}) com ${dif>0?'João':'Claryssa'}.`):'Os valores aparecem aqui conforme os gastos são lançados.'} Hotéis e voos não entram nesta conta.</p>`;
+ const ej=list.filter(x=>x.quem!=='Claryssa').reduce((s,x)=>s+x.jpy,0),pc=tot-ej,pj=HOTJ+ej,all=pj+pc,half=all/2,dif=pj-half;
+ const ln=(a,v,bold)=>`<div class="top" style="margin-bottom:8px"><b style="font-weight:${bold?700:500};font-size:14.5px">${a}</b><span class="num" style="text-align:right;white-space:nowrap;font-weight:${bold?700:500}">${e(J(v))}<br><small class="mut" style="font-weight:400">${e(B(v*D.fx.jpybrl))}</small></span></div>`;
+ $('acerto').innerHTML=`<h2>Encontro de contas</h2><div class="cat" style="margin-top:10px">${ln('Hotéis, reservados por João',HOTJ)}${ln('João pagou no dia a dia',ej)}${ln('Claryssa pagou no dia a dia',pc)}${ln('Total a dividir',all,true)}${ln('Parte de cada um (50%)',half,true)}</div>
+ <p style="margin:10px 0 0;font-weight:700;color:${Math.abs(dif)<1?'var(--ok)':'var(--ink)'}">${Math.abs(dif)<1?'Está tudo certo entre os dois.':`${dif>0?'Claryssa':'João'} acerta ${e(J(Math.abs(dif)))} (${e(B(Math.abs(dif)*D.fx.jpybrl))}) com ${dif>0?'João':'Claryssa'}.`}</p>
+ <p class="mut" style="margin:6px 0 0;font-size:13.5px">Tudo é dividido meio a meio. Os hotéis já entram sozinhos: não lance hotel de novo em Gastos. As passagens aéreas são presente do João e ficam fora da conta.</p>`;
  renderPainel(list,tot,plan);
  $('elist').innerHTML=list.length?list.map(x=>`<div class="exp"><div class="x"><b>${e(String(x.desc||'Sem descrição').slice(0,120))}</b><span>${e(String(x.cat||''))} · ${e(String(x.data||''))} · ${x.quem==='Claryssa'?'Claryssa':'João'}</span></div>
   <div class="v num">${e(J(x.jpy))}<small>${x.cur&&x.cur!=='JPY'?e(x.cur+' '+nf(Number(x.val)||0,2)):e(B(x.jpy*D.fx.jpybrl))}</small></div>
@@ -359,12 +369,12 @@ function renderPainel(list,tot,plan){
  const st=today<tripDays[0]?'A viagem ainda não começou: esta é a meta média por dia.':left?`Restam ${left} ${left===1?'dia':'dias'} de viagem.`:'Viagem encerrada.';
  const ring=(p,col)=>{const c=2*Math.PI*42,k=Math.max(0,Math.min(1,p));return `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" fill="none" stroke="var(--line)" stroke-width="10"/><circle cx="50" cy="50" r="42" fill="none" stroke="${col}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${(c*(1-k)).toFixed(1)}" transform="rotate(-90 50 50)"/><text x="50" y="56" text-anchor="middle" font-size="20" font-weight="700" fill="var(--ink)" font-family="Figtree,system-ui,sans-serif">${Math.round(p*100)}%</text></svg>`};
  const col=p=>p>1?'var(--sun)':p>=.8?'#d98a00':'var(--ok)';
- const pd1=meta?hoje/meta:(hoje?2:0),pv=plan?tot/plan:0,sobra=meta-hoje;
+ const pd1=meta?hoje/meta:(hoje?2:0),allP=plan+PLANH,allS=tot+HOTJ,pv=allP?allS/allP:0,restA=allP-allS,sobra=meta-hoje;
  const dn=today<tripDays[0]?null:left?n-left+1:null;
  $('meta').innerHTML=`<div class="card ring"><h2>${dn?'Hoje · dia '+dn+' de '+n:'Meta de um dia'}</h2>${ring(pd1,col(pd1))}<b class="num">${e(J(hoje))} de ${e(J(meta))}</b><span class="num">${e(B(meta*D.fx.jpybrl))} por dia</span>
  <span class="st num" style="color:${sobra<0?'var(--sun)':'var(--ok)'}">${dn?(sobra<0?'Passou '+e(J(-sobra)):'Sobra '+e(J(sobra))+' hoje'):e(today<tripDays[0]?'A viagem começa em 24/01':'Viagem encerrada')}</span></div>
- <div class="card ring"><h2>Viagem toda</h2>${ring(pv,col(pv))}<b class="num">${e(J(tot))} de ${e(J(plan))}</b><span class="num">${e(B(tot*D.fx.jpybrl))} gastos</span>
- <span class="st num" style="color:${rest<0?'var(--sun)':'var(--ok)'}">${rest<0?'Acima em '+e(J(-rest)):'Saldo '+e(J(rest))}</span></div>`;
+ <div class="card ring"><h2>Viagem toda</h2>${ring(pv,col(pv))}<b class="num">${e(J(allS))} de ${e(J(allP))}</b><span class="num">hotéis ${e(J(HOTJ))} + dia a dia ${e(J(tot))}</span>
+ <span class="st num" style="color:${restA<0?'var(--sun)':'var(--ok)'}">${restA<0?'Acima em '+e(J(-restA)):'Saldo '+e(J(restA))}</span></div>`;
  renderPend();
  const by=tripDays.map(d=>list.filter(x=>x.data===d).reduce((s,x)=>s+x.jpy,0));
  const fora=list.filter(x=>!tripDays.includes(x.data)).reduce((s,x)=>s+x.jpy,0);
